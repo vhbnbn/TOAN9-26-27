@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Toán 9 · Bài 3. Câu 3</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: auto; padding: 15px; line-height: 1.6; padding-top: 70px; overflow-x: hidden; background: #f7fbff; }
+        .header-bar { position: fixed; top: 0; left: 0; width: 100%; background: #1e88e5; color: white; padding: 10px 15px; z-index: 1000; display: flex; justify-content: space-between; align-items: center; box-sizing: border-box; box-shadow: 0 2px 6px rgba(30,136,229,0.2); }
+        .header-bar h2 { margin: 0; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 65%; }
+        #timer { font-size: 16px; font-weight: bold; background: #e53935; padding: 5px 10px; border-radius: 4px; white-space: nowrap; }
+        
+        .zalo-warning { background: #eef6fc; color: #1565c0; padding: 10px; border: 1px solid #b3d4fc; border-radius: 4px; margin-bottom: 15px; font-weight: bold; text-align: justify; font-size: 14px; }
+        
+        h3 { color: #1565c0; border-bottom: 2px solid #b3d4fc; padding-bottom: 5px; margin-top: 30px; text-transform: uppercase; font-size: 18px; }
+        .info-group { margin-bottom: 15px; }
+        .info-group input { width: 100%; padding: 12px; box-sizing: border-box; border: 1px solid #b3d4fc; border-radius: 4px; font-size: 16px; background: #fff; }
+        .info-group input:focus { border-color: #1e88e5; outline: none; box-shadow: 0 0 0 3px rgba(30,136,229,0.12); }
+        
+        .question { background: #eef6fc; padding: 15px; margin-bottom: 20px; border-radius: 5px; border: 1px solid #b3d4fc; box-sizing: border-box; width: 100%; overflow-x: auto; }
+        .question-text { margin-bottom: 15px; word-wrap: break-word; } 
+        
+        mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+        
+        .options label { display: block; padding: 10px; margin: 8px 0; background: #ffffff; border: 1px solid #b3d4fc; border-radius: 4px; cursor: pointer; transition: 0.3s; }
+        .options label:hover { background: #e3f0fb; border-color: #1e88e5; }
+        
+        .table-responsive { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 15px 0; }
+        .tf-table { width: 100%; border-collapse: collapse; background: #fff; min-width: 320px; }
+        .tf-table td { padding: 10px; border: 1px solid #b3d4fc; }
+        .tf-radio-group { display: flex; gap: 10px; justify-content: center; }
+        .tf-radio-group label { cursor: pointer; font-weight: bold; padding: 5px; border-radius: 3px; transition: 0.3s; }
+        
+        .short-ans-group { display: flex; gap: 8px; margin-top: 5px; flex-wrap: wrap; }
+        .short-ans-box { width: 50px; height: 55px; font-size: 24px; text-align: center; border: 2px solid #1e88e5; border-radius: 5px; box-sizing: border-box; font-weight: bold; color: #1565c0; background: #fff; transition: 0.3s; }
+        .short-ans-box:focus { border-color: #0d47a1; outline: none; box-shadow: 0 0 6px rgba(30,136,229,0.3); }
+        
+        .essay-input { width: 100%; padding: 12px; font-size: 16px; border: 2px solid #b3d4fc; border-radius: 4px; box-sizing: border-box; height: 150px; resize: vertical; background: #fff; }
+        .essay-input:focus { border-color: #1e88e5; outline: none; }
+        
+        .solution-box { display: none; margin-top: 15px; padding: 15px; background: #e8f4fc; border-left: 5px solid #0288d1; border-radius: 4px; overflow-x: auto; }
+        
+        button.submit-btn { width: 100%; padding: 15px; background: #1e88e5; color: white; border: none; border-radius: 4px; font-size: 18px; cursor: pointer; margin-top: 15px; font-weight: bold; margin-bottom: 5px; }
+        button.submit-btn:hover { background: #1565c0; }
+        #result { display: none; margin-top: 20px; padding: 15px; border-radius: 4px; text-align: center; font-weight: bold; font-size: 18px; background: #eef6fc; color: #0d47a1; border: 1px solid #b3d4fc; margin-bottom: 20px;}
+        
+        #passwordPrompt { display: none; margin-top: 20px; padding: 20px; background: #eef6fc; border: 1px solid #b3d4fc; border-radius: 5px; text-align: center; margin-bottom: 40px; }
+        #passwordPrompt h4 { color: #1565c0; margin-top: 0; margin-bottom: 10px; }
+        #passwordPrompt input { padding: 10px; width: 60%; max-width: 250px; border: 1px solid #b3d4fc; border-radius: 4px; font-size: 16px; }
+        #passwordPrompt button { width: auto; padding: 10px 20px; background: #1e88e5; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; font-weight: bold; margin-top: 10px; margin-left: 10px; }
+        
+        /* --- SVG / ẢNH + KHUNG ZOOM DÙNG CHUNG (khung tự co giãn, không đặt chiều cao cố định) --- */
+        :root {
+            --zoom-accent: #1e88e5; --zoom-accent-hover: #1565c0;
+            --zoom-border: #b3d4fc; --zoom-bar-bg: #eef6fc; --zoom-max-h: none;
+        }
+        svg { max-width: 100%; height: auto; display: block; margin: 10px auto; overflow: visible; }
+        svg text { font-family: Arial, sans-serif; }
+        img { max-width: 100%; height: auto; }
+        .zoom-container { display: flex; align-items: flex-start; gap: 10px; margin: 15px 0; }
+        .zoom-viewport {
+            flex: 1 1 auto; min-width: 0;
+            overflow: auto; -webkit-overflow-scrolling: touch;
+            border: 1px solid var(--zoom-border); border-radius: 4px; background: #fff;
+            box-sizing: border-box; padding: 4px;
+        }
+        /* chỉ giới hạn chiều cao và giữ cuộn bên trong khi ảnh đang được phóng to */
+        .zoom-viewport.can-pan { cursor: grab; max-height: var(--zoom-max-h); overscroll-behavior: contain; }
+        .zoom-viewport.dragging { cursor: grabbing; user-select: none; }
+        .zoom-toolbar { display: flex; flex-direction: column; gap: 5px; background: var(--zoom-bar-bg); padding: 5px; border-radius: 4px; border: 1px solid var(--zoom-border); flex-shrink: 0; }
+        .zoom-btn { background: var(--zoom-accent); color: #fff; border: none; padding: 6px 10px; font-size: 14px; border-radius: 4px; cursor: pointer; transition: background .2s, opacity .2s; white-space: nowrap; }
+        .zoom-btn:hover:not(:disabled) { background: var(--zoom-accent-hover); }
+        .zoom-btn:disabled { background: #ccc; cursor: not-allowed; opacity: .6; }
+        .zoom-media { display: block; margin: 0 auto; max-width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+        .zoom-media.zoomed { width: var(--zw) !important; max-width: none !important; height: auto !important; }
+        /* --- BẢNG DÀI: bọc trong khung cuộn ngang, không làm tràn lề --- */
+        .table-scroll { display: block; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; margin: 10px 0; }
+        .table-scroll > table { margin: 0; max-width: 100%; border-collapse: collapse; }
+        .table-scroll th, .table-scroll td { overflow-wrap: break-word; }
+        /* .table-responsive do TeX2HTML tạo ra: trước đây chỉ mẫu làm bài có CSS này nên bảng rộng bị tràn ở trình chiếu / luyện tập */
+        .table-responsive { display: block; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; margin: 15px 0; }
+        /* --- BẢNG RỘNG TRÊN ĐIỆN THOẠI: gợi ý vuốt ngang, cột đầu cố định, xem toàn màn hình --- */
+        .tbl-box { position: relative; margin: 12px 0; max-width: 100%; min-width: 0; }
+        .tbl-box > .tbl-wrap { position: relative; }
+        .tbl-box .table-responsive, .tbl-box .table-scroll { margin: 0; }
+        .tbl-hint { display: none; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 4px; font-size: 12.5px; color: #5f7b94; }
+        .tbl-box.has-scroll > .tbl-hint { display: flex; }
+        .tbl-open { font: inherit; font-size: 12.5px; padding: 4px 10px; border-radius: 14px; border: 1px solid var(--zoom-border); background: var(--zoom-bar-bg); color: var(--zoom-accent-hover); cursor: pointer; white-space: nowrap; }
+        .tbl-fade { display: none; position: absolute; top: 0; right: 0; bottom: 0; width: 30px; pointer-events: none; background: linear-gradient(to right, rgba(255,255,255,0), rgba(120,140,160,.28)); }
+        .tbl-box.has-scroll:not(.at-end) .tbl-fade { display: block; }
+        .tbl-box.has-scroll table.sticky-first tr > :first-child { position: sticky; left: 0; z-index: 2; background: #fff; box-shadow: 2px 0 4px -2px rgba(0,0,0,.35); }
+        @media (max-width: 600px) {
+            .tbl-box td, .tbl-box th { font-size: 14px; padding: 4px 7px !important; }
+        }
+        #tblOverlay { position: fixed; inset: 0; z-index: 99999; background: #fff; display: none; flex-direction: column; }
+        #tblOverlay.open { display: flex; }
+        .tbl-ov-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: var(--zoom-bar-bg); border-bottom: 1px solid var(--zoom-border); }
+        .tbl-ov-bar .ttl { flex: 1; min-width: 0; font-size: 13px; font-weight: bold; color: #333; }
+        .tbl-ov-body { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 10px; touch-action: pan-x pan-y; }
+        .tbl-ov-body table { margin: 0; width: auto; max-width: none; border-collapse: collapse; font-size: calc(15px * var(--tbl-s, 1)); }
+        .tbl-ov-body td, .tbl-ov-body th { font-size: inherit !important; padding: 5px 9px; }
+
+        
+        /* ===== Bổ sung của bộ chuyển đổi TeX2HTML (PyQt6) ===== */
+        .tp { margin: 6px 0; }
+        .center { text-align: center; }
+        /* Huy hiệu mức độ khó (suy ra từ ID câu hỏi, HTML bài giảng) */
+        .lvl { display: inline-block; margin-left: 8px; padding: 1px 10px; border-radius: 12px; border: 1px solid; font-size: 12px; font-weight: bold; line-height: 1.6; white-space: nowrap; vertical-align: middle; cursor: help; }
+        .lvl .dots { letter-spacing: 1px; margin-right: 4px; }
+        .lvl.lv1 { background: #e6f4ea; border-color: #34a853; color: #1b6b32; }
+        .lvl.lv2 { background: #e3f0fb; border-color: #4a90d9; color: #0d47a1; }
+        .lvl.lv3 { background: #fff3e0; border-color: #fb8c00; color: #8a4b00; }
+        .lvl.lv4 { background: #fdeaea; border-color: #e53935; color: #a31515; }
+        .figure svg, .figure img { max-width: 100%; height: auto; }
+        .fig-error { color: #b00020; border: 1px dashed #b00020; padding: 6px 10px; text-align: center; margin: 8px 0; font-size: 14px; }
+        .fbox { border: 1px solid currentColor; padding: 0 4px; }
+        blockquote { margin: 8px 20px; }
+        img { max-width: 100%; height: auto; }
+        ul, ol { margin: 6px 0; padding-left: 24px; }
+        ul.desc, li.cl { list-style: none; }
+        li.cl .lbl { font-weight: bold; margin-right: .4em; }
+        ol[class^="paren-"] { list-style: none; counter-reset: pc; padding-left: 2.2em; }
+        ol[class^="paren-"] > li { counter-increment: pc; position: relative; margin: 4px 0; }
+        ol[class^="paren-"] > li::before { position: absolute; left: -2.2em; width: 2em; text-align: right; font-weight: bold; }
+        ol.paren-a > li::before { content: counter(pc, lower-alpha) ")"; }
+        ol.paren-A > li::before { content: counter(pc, upper-alpha) ")"; }
+        ol.paren-i > li::before { content: counter(pc, lower-roman) ")"; }
+        ol.paren-I > li::before { content: counter(pc, upper-roman) ")"; }
+        ol.paren-1 > li::before { content: counter(pc, decimal) ")"; }
+        table.tex-table { border-collapse: collapse; margin: 8px auto; }
+        table.tex-table td { padding: 4px 10px; }
+        table.tex-table.bordered td { border: 1px solid #555; }
+        .tex-fa { margin: 0 .25em; font-style: normal; }
+        .nbox { border: 1px solid #b3d4fc; border-left: 4px solid #1e88e5; border-radius: 6px; margin: 8px 0; background: #f7fbff; text-align: left; }
+        .nbox-h { font-weight: bold; padding: 4px 10px; background: #e8f4fc; border-radius: 6px 6px 0 0; }
+        .nbox-b { padding: 2px 10px 6px; }
+        .nbox-sub { font-weight: normal; font-style: italic; }
+        .nbox.n-k-def { border-left-color: #1e88e5; }
+        .nbox.n-k-thm { border-left-color: #8e44ad; }
+        .nbox.n-k-note { border-left-color: #43a047; }
+        .nbox.n-k-warn { border-left-color: #e53935; }
+        .nbox.n-k-key { border-left-color: #fb8c00; }
+        .nbox.n-k-sum { border-left-color: #00838f; }
+        .nbox.n-k-try, .nbox.n-k-ask { border-left-color: #6d4c41; }
+
+
+
+        .author-footer { margin: 30px 0 10px; padding-top: 10px; border-top: 1px solid #b3d4fc; text-align: center; color: #5f7b94; font-size: 13px; }
+        .author-footer:empty { display: none; }
+    </style>
+    
+    <script>
+        window.MathJax = {
+          tex: {
+            inlineMath: [['$','$'], ['\\(','\\)']],
+            displayMath: [['$$','$$'], ['\\[','\\]']],
+            processEscapes: true,
+            macros: {"wideparen": ["\\overset{\\frown}{#1}", 1], "overarc": ["\\overset{\\frown}{#1}", 1], "phone": "0984693719", "facenhom": "\\raisebox{-1pt}{\\scriptsize\\faFacebook}\\ Toán Thầy Vũ", "dapso": ["", 1], "goiy": ["", 1], "tagEX": ["\\hfill(#1)", 1], "boxEX": ["\\mbox{\\fbox{\\rule{0pt}{1.1em}#1}}", 1], "casioKey": ["\\fbox{#1}", 1], "itemCI": "\\arabic*)", "circled": ["\\raisebox{.5pt}{\\textcircled{\\raisebox{-.9pt}{#1}}}", 1], "TF": ["\\mbox{\\fbox{\\rule{0pt}{1.1em}#1}}", 1]}
+          },
+          options: { enableMenu: false }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
+</head>
+<body>
+    <div class="header-bar">
+        <h2>Toán 9 · Bài 3. Câu 3</h2>
+        <div id="timer">Đang tải...</div>
+    </div>
+    
+    <div class="zalo-warning" id="zaloWarning">
+        ⚠️ CHÚ Ý: Nếu em đang mở bài này trực tiếp trên Zalo/Messenger, hãy bấm vào biểu tượng "Dấu 3 chấm" ở góc phải màn hình và chọn "Mở bằng trình duyệt" (Chrome/Safari) để không bị lỗi kết nối.
+    </div>
+
+    <div class="info-group">
+        <label>Họ và tên học sinh:</label>
+        <input type="text" id="studentName" placeholder="Nhập họ và tên..." required>
+    </div>
+    <div class="info-group">
+        <label>Lớp:</label>
+        <input type="text" id="studentClass" placeholder="Nhập lớp..." required>
+    </div>
+
+    <hr>
+    <form id="quizForm" onsubmit="return false;">
+        <h3>PHẦN 4. Tự luận</h3>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 1:</b> Giải các phương trình và hệ phương trình sau đây <ul style="column-count: 3; -webkit-column-count: 3; column-gap: 20px; -webkit-column-gap: 20px;"><li>$3x-1=2$.</li><li>$x^2+5x+6=0$.</li><li>$\left\{\begin{aligned}&amp;x+3y=8\\&amp;2x-y=3.\end{aligned}\right.$</li></ul></div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> <ol><li>Ta có<br>\begin{align*}
+				3x-1&amp;= 2\\
+				3x&amp;= 2+1\\
+				3x&amp;= 3\\
+				x&amp;= 1.
+			\end{align*} Vậy nghiệm của phương trình đã cho là $x=1$.</li><li>$x^2+5x+6=0$. <br> Phương trình bậc hai có các hệ số $a=1$, $b=5$, $c=6$. <br> Ta có $\Delta=b^2-4ac=5^2-4\cdot1\cdot6=25-24=1$. <br> Vì $\Delta&gt;0$, phương trình có hai nghiệm phân biệt<br>\begin{align*}
+				x_1&amp;= \dfrac{-5+\sqrt{1}}{2\cdot1}=\dfrac{-5+1}{2}=\dfrac{-4}{2}=-2;\\
+				x_2&amp;= \dfrac{-5-\sqrt{1}}{2\cdot1}=\dfrac{-5-1}{2}=\dfrac{-6}{2}=-3.
+			\end{align*} Vậy tập nghiệm của phương trình là $S = \{-3; -2\}$.</li><li>$\left\{\begin{aligned}&amp;x+3y=8&amp;&amp;(1)\\&amp;2x-y=3.&amp;&amp;(2)\end{aligned}\right.$ <br> Từ phương trình $(2)$, ta có $y=2x-3$. <br> Thay $y=2x-3$ vào phương trình $(1)$, ta được<br>\begin{align*}
+				x+3(2x-3)&amp;= 8 \\
+				x+6x-9&amp;= 8 \\
+				7x&amp;= 8+9 \\
+				7x&amp;= 17 \\
+				x&amp;= \dfrac{17}{7}. \\
+			\end{align*} Thay $x=\dfrac{17}{7}$ vào biểu thức của $y$ ta được \[y=2\left(\dfrac{17}{7}\right)-3=\dfrac{34}{7}-\dfrac{21}{7}=\dfrac{13}{7}.\] Vậy nghiệm của hệ phương trình là $(x;y) = \left(\dfrac{17}{7}; \dfrac{13}{7}\right)$.</li></ol></div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 2:</b> <ol><li>Giải phương trình $x^2-4x+3=0$.</li><li>Tìm $m$ để phương trình $x^2-4x+2m-1=0$ có hai nghiệm phân biệt $x_1$, $x_2$ thỏa mãn $3x_1^2+3x_2^2=10x_1x_2$.</li></ol></div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> <ol><li>Ta có $a+b+c=1-4+3=0$.<br> Vậy phương trình có hai nghiệm phân biệt $x_1=1$, $x_2=3$.</li><li>Ta có $\Delta'=(-2)^2-\left(2m-1\right)=5-2m$.<br> Điều kiện để phương trình có hai nghiệm phân biệt là $\Delta'&gt;0$, hay $m&lt;\dfrac{5}{2}$.<br> Theo hệ thức Viète ta có $x_1+x_2=4$, $x_1x_2=2m-1$ $(1)$.<br> Theo đầu bài ta có $3x_1^2+3x_2^2=10x_1x_2$<br> $3\left[\left(x_1+x_2\right)^2-2x_1x_2\right]=10x_1x_2$ $(2)$.<br> Từ $(1)$ và $(2)$ suy ra $3.4^2-6 \left(2m-1\right)=10 \left(2m-1\right)$, hay $m=2$ (thỏa mãn).</li></ol></div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 3:</b> [$2{,}0$ điểm]&thinsp; <ol><li>Giải phương trình: $(3x-5)(2x+4)=0$.</li><li>Không sử dụng máy tính, hãy giải hệ phương trình: $\left\{\begin{aligned}&amp;3x-4y=2\\&amp;2x+y=5.\end{aligned}\right.$</li><li>Hai xe ôtô xuất phát cùng một lúc từ Thành phố Đồng Xoài đến Thành phố Hồ Chí Minh dài $90$ km. Biết vận tốc xe thứ hai lớn hơn vận tốc xe thứ nhất $15$ km/h nên xe thứ hai đến Thành phố Hồ Chí Minh sớm hơn xe thứ nhất $30$ phút. Tính vận tốc của mỗi xe.</li></ol></div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> <ol><li>Để giải phương trình trên ta giải hai phương trình sau:<br> $ 3 x-5=0 $ suy ra $ x=\dfrac{5}{3} $.<br> $ 2 x+4=0 $ suy ra $ x=-2 $.<br> Vậy phương trình có nghiệm $ x=\dfrac{5}{3} $ và $ x=-2 $.</li><li>$\left\{\begin{aligned}&amp;3x-4y=2\\&amp;2x+y=5\end{aligned}\right.$ <br> $\left\{\begin{aligned}&amp;3x-4y=2\\&amp;8x+4y=20\end{aligned}\right.$ <br> $\left\{\begin{aligned}&amp;11x=22\\&amp;8x+4y=20\end{aligned}\right.$ <br> $\left\{\begin{aligned}&amp;x=2\\&amp;8\cdot2+4y=20\end{aligned}\right. $ <br> $\left\{\begin{aligned}&amp;x=2\\&amp;4y=4\end{aligned}\right. $ <br> $\left\{\begin{aligned}&amp;x=2\\&amp;y=1.\end{aligned}\right.$<br> Vậy hệ phương trình có nghiệm $ (x ; y)=(2 ; 1) $.</li><li>Gọi vận tốc của xe thứ nhất là $ x$ (km/h), $x&gt;0 $.<br> Vận tốc xe thứ hai là $ x+15 $ (km/h).<br> Thời gian xe thứ nhất đến Thành phố Hồ Chí Minh là $ \dfrac{90}{x} $ (giờ).<br> Thời gian xe thứ hai đến Thành phố Hồ Chí Minh là $ \dfrac{90}{x+15} $ (giờ).<br> Xe thứ hai đến Thành phố Hồ Chí Minh sớm hơn xe thứ nhất $30$ phút $ =\dfrac{1}{2} $ giờ.<br> Ta có phương trình:<br> $
+			\begin{array}{l}
+				\dfrac{90}{x}-\dfrac{90}{x+15}=\dfrac{1}{2} \\
+				\dfrac{90}{x}-\dfrac{90}{x+15}=0{,}5 \\
+				90(x+15)-90 x=0,5 \cdot x(x+15) \\
+				90 x+1350-90 x=0{,}5 x^{2}+7{,}5 x \\
+				x^{2}+15 x-2700=0
+			\end{array}
+			$<br> Giải phương trình $ x^{2}+15 x-2700=0 $, ta được $ x=45 $ (thỏa mãn) và $ x=-60 $ (loại).<br> Vậy vận tốc xe thứ nhất là $ 45 $ km/h, vận tốc xe thứ hai là $ 60$ km/h.</li></ol></div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 4:</b> [$1{,}5$ điểm] <ol><li>Gọi $x_1$, $x_2$ là hai nghiệm của phương trình $2x^2-6x+1=0$. Tính giá trị của biểu thức $M=\dfrac{1}{x_1}+\dfrac{1}{x_2}+\dfrac{2}{x_1x_2}$.</li><li>Chị Thơ đến một cửa hàng thời trang để mua áo và quần. Hôm ấy, cửa hàng này đã tăng giá bán một cái áo lên $10\%$ và giảm giá bán một cái quần xuống $20\%$ so với giá niêm yết. Do đó, chị Thơ phải trả số tiền là $1\,875\,000$ đồng khi mua $3$ cái áo và $2$ cái quần. Biết rằng tổng số tiền phải trả để mua $3$ cái áo và $2$ cái quần theo giá niêm yết là $1\,950\,000$ đồng. Hỏi giá tiền của một cái áo và một cái quần theo giá niêm yết là bao nhiêu?<br>Gọi $x$, $y$ (đơn vị nghìn đồng) lần lượt là giá niêm yết của một cái áo và một cái quần.<br> Điều kiện $x&gt;0$, $y&gt;0$.<br> Giá bán một cái áo tăng lên $10\%$, nên giá bán là $110\%x$.<br> Giá bán một cái quần giảm xuống $20\%$, nên giá bán là $80\%x$.<br> Chị Thơ phải trả số tiền là $1\,875\,000$ đồng khi mua $3$ cái áo và $2$ cái quần nên ta có phương trình \[3\cdot 110\%x+2\cdot 80\%y=1\,875.\qquad (1)\] Số tiền phải trả để mua $3$ cái áo và $2$ cái quần theo giá niêm yết là $1\,950\,000$ đồng, nên ta có \[3x+2y=1\,950.\qquad (2)\] Từ $(1)$ và $(2)$ ta có hệ phương trình \[\left\{\begin{aligned}&amp;3\cdot 110\%x+2\cdot 80\%y=1\,875\\&amp;3x+2y=1\,950.\end{aligned}\right.\] Giải hệ ta được $x=350$, $y=450$ (thỏa điều kiện).<br> Vậy giá niêm yết cái áo là $350\,000$ đồng; cái quần là $450\,000$ đồng.</li></ol></div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> Ta có $\Delta=(-6)^2-4\cdot 2\cdot 1=28&gt;0$.<br> Suy ra phương trình đã cho luôn có hai nghiệm phân biệt $x_1$, $x_2$.<br> Theo định lý Viète, có $\left\{\begin{aligned}&amp;x_1+x_2=3\\&amp;x_1x_2=\dfrac{1}{2}.\end{aligned}\right.$<br> Xét biểu thức của $M$, ta có \[M=\dfrac{1}{x_1}+\dfrac{1}{x_2}+\dfrac{2}{x_1x_2}=\dfrac{x_1+x_2}{x_1x_2}+\dfrac{2}{x_1x_2}=\dfrac{3}{\dfrac{1}{2}}+\dfrac{2}{\dfrac{1}{2}}=10.\]</div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 5:</b> [$2{,}0$ điểm] \ <ol><li>Giải phương trình $\dfrac{x+1}{x-1} + \dfrac{x-1}{x+1} = \dfrac{3x+1}{(x-1)(x+1)}$.</li><li>Một gia đình dự định xem Lễ hội Pháo hoa Quốc tế Đà Nẵng 2025 và vui chơi tại Khu Du lịch $S$. Theo niêm yết, tổng giá vé vui chơi cho $3$ người lớn và $2$ trẻ em là $4{,}2$ triệu đồng. Tuy nhiên, do mua vé đúng dịp khai mạc Lễ hội nên giá vé người lớn được giảm $20\%$ và giá vé trẻ em được giảm $25\%$ so với niêm yết. Vì vậy, thực tế gia đình đó chỉ phải trả số tiền vé là $3{,}3$ triệu đồng. Hỏi giá vé niêm yết của mỗi người lớn và mỗi trẻ em là bao nhiêu?</li></ol></div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> <ol><li>\[\dfrac{x+1}{x-1} + \dfrac{x-1}{x+1} = \dfrac{3x+1}{(x-1)(x+1)}\] Điều kiện xác định: $x \ne 1$ và $x \ne -1$.<br> Ta có \begin{align*}
+				\dfrac{x+1}{x-1} + \dfrac{x-1}{x+1} &amp;=  \dfrac{3x+1}{(x-1)(x+1)}\\
+				\dfrac{(x+1)^2+(x-1)^2}{(x-1)(x+1)} &amp;=  \dfrac{3x+1}{(x-1)(x+1)}\\
+				x^2+2x+1+x^2-2x+1&amp;= 3x+1\\
+				2x^2+2 &amp;= 3x+1\\
+				2x^2+2-3x-1&amp;= 0\\
+				2x^2-3x+1&amp;= 0
+			\end{align*} Ta có $a=2$, $b=-3$, $c=1$ nên $a+b+c=0$.<br> Suy ra phương trình có hai nghiệm phân biệt $x_1=1$ và $x_2=\dfrac{1}{2}$.<br> Kết hợp với điều kiện ban đầu, phương trình có nghiệm $x=\dfrac{1}{2}$.</li><li>Gọi giá vé vui chơi cho người lớn và trẻ em lần lượt là $x$, $y$ (triệu đồng) ($x&gt;0$, $y&gt;0$).<br> Theo niêm yết, tổng giá vé vui chơi cho $3$ người lớn và $2$ trẻ em là $4{,}2$ triệu đồng nên ta có $3x+2y=4{,} 2 \ (1)$.<br> do mua vé đúng dịp khai mạc Lễ hội nên giá vé người lớn được giảm $20\%$ và giá vé trẻ em được giảm $25\%$ so với niêm yết. Vì vậy, thực tế gia đình đó chỉ phải trả số tiền vé là $3{,}3$ triệu đồng nên ta có $2{,}4x+1{,}5y=3{,} 3 \ (2)$.<br> Từ $(1)$ và $(2)$, ta thu được hệ phương trình $\left\{\begin{aligned}&amp;3x+2y=4{,} 2 \ (1)\\&amp;2{,}4x+1{,}5y=3{,}3 \ (2)\end{aligned}\right.$.<br> Từ phương trình $(1)$, ta có $3x+2y=4{,}2$ suy ra $y=\dfrac{4{,}2-3x}{2}$.<br> Thay $y=\dfrac{4{,}2-3x}{2}$ vào phương trình $(2)$, ta có \begin{align*}
+				2{,}4x+1{,}5 \cdot \dfrac{4{,}2-3x}{2}&amp;= 3{,}3\\
+				2{,}4x+3{,}15-2{,25}x&amp;= 3{,}3\\
+				0{,}15x+3{,}15&amp;= 3{,}3\\
+				0{,}15x&amp;= 0{,}15\\
+				x&amp;= 1.
+			\end{align*} Thay $x=1$, ta có $y=\dfrac{4{,}2-3 \cdot 1}{2}=0{,}6$.<br> Vậy giá vé vui chơi cho người lớn là $1$ triệu đồng, giá vé vui chơi cho trẻ em là $600$ nghìn đồng.</li></ol></div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 6:</b> [$2{,}5$ điểm] &thinsp; <ol class="paren-1"><li>Chứng tỏ phương trình $x^2+7x-5=0$ có hai nghiệm phân biệt $x_1$, $x_2$. Không giải phương trình, hãy tính $M=\dfrac{1}{x_1}+\dfrac{1}{x_2}$.</li><li>Hưởng ứng phong trào “Đồng hành cùng học sinh vùng khó khăn”&thinsp;của nhà trường, lớp 9A theo kế hoạch cần phải gói $600$ phần quà tặng giống nhau trong một số giờ quy định. Khi thực hiện, do tăng năng suất nên mỗi giờ lớp 9A gói được nhiều hơn $30$ phần quà tặng, vì thế lớp 9A đã hoàn thành kế hoạch sớm hơn thời gian quy định $1$ giờ. Hỏi theo kế hoạch, mỗi giờ lớp 9A phải gói bao nhiêu phần quà tặng (biết năng suất gói quà tặng của lớp 9A trong mỗi giờ là bằng nhau)?</li><li>Rút gọn biểu thức $ P=\left( \dfrac{6}{\sqrt{x}+1}+\dfrac{6}{\sqrt{x}-1}-\dfrac{2x}{x-1} \right) : \dfrac{2}{x-1} $ (với $ x \ge0$, $x \ne 1 $) và chứng tỏ $ P \le 9 $, với mọi $ x \ge0$, $x \ne 1 $.</li></ol></div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> <ol class="paren-1"><li>Có $\Delta=b^2-4ac=7^2-4\cdot 1\cdot (-5)=74&gt;0$ nên phương trình có hai nghiệm phân biệt $x_1$, $x_2$.<br> Theo định lí Viéte ta có $\left\{\begin{aligned}&amp;x_1+x_2=-\dfrac{b}{a}=-7\\&amp;x_1x_2=\dfrac{c}{a}=-5\end{aligned}\right.$.<br> Khi đó $M=\dfrac{1}{x_1}+\dfrac{1}{x_2}=\dfrac{x_1+x_2}{x_1x_2}=\dfrac{-7}{-5}=\dfrac{7}{5}$.</li><li>Gọi $x$ là số phần quà mỗi giờ lớp 9A dự định gói theo kế hoạch.<br> Điều kiện $x &gt; 0$ và $x\in\mathbb{N}^*$.<br> Thời gian dự định hoàn thành $\dfrac{600}{x}$ (giờ). <br> Thực tế, mỗi giờ gói được $x+30$ (phần quà). <br> Thời gian thực tế $\dfrac{600}{x+30}$ (giờ). <br> Theo đề bài, thời gian thực tế ít hơn $1$ giờ so với dự định nên ta có phương trình \[\dfrac{600}{x}-\dfrac{600}{x+30}=1.\] Khi đó, quy đồng và thu gọn ta có<br>\begin{align*}
+				600(x+30)-600x&amp;= x(x+30)\\
+				600x+18\,000-600x&amp;= x^2+30x\\
+				x^2+30x-18\,000&amp;= 0.
+			\end{align*} Ta có $\Delta'=15^2+18\,000=18\,225$, suy ra $\sqrt{\Delta'}=135$.<br> Phương trình có hai nghiệm $x=\dfrac{-15+135}{1}=120$ (nhận) và $x=\dfrac{-15-135}{1}=-150$ (loại).<br> Vậy theo kế hoạch, mỗi giờ lớp 9A phải gói $120$ phần quà tặng.</li><li>Ta có<br>\begin{align*}
+				P&amp;= \left( \dfrac{6}{\sqrt{x}+1}+\dfrac{6}{\sqrt{x}-1}-\dfrac{2x}{x-1} \right) : \dfrac{2}{x-1}\\
+				&amp;=  \left[ \dfrac{6(\sqrt{x}-1)}{(\sqrt{x}+1)(\sqrt{x}-1)}+\dfrac{6(\sqrt{x}+1)}{(\sqrt{x}+1)(\sqrt{x}-1)}-\dfrac{2x}{(\sqrt{x}+1)(\sqrt{x}-1)} \right] : \dfrac{2}{x-1}\\
+				&amp;=  \dfrac{6\sqrt{x}-6+6\sqrt{x}+6-2x}{x-1} \cdot \dfrac{x-1}{2}\\
+				&amp;=  \dfrac{12\sqrt{x}-2x}{2}\\
+				&amp;=  \dfrac{2\sqrt{x}\left(6-\sqrt{x}\right)}{2}\\
+				&amp;=  \sqrt{x}(6-\sqrt{x}).
+			\end{align*} Ta có $P=\sqrt{x}\left(6-\sqrt{x}\right)= -x+6\sqrt{x}= -\left(x-6\sqrt{x}+9\right)+9= -\left(\sqrt{x}-3\right)^2+9$.<br> Vì $-\left(\sqrt{x}-3\right)^2 \le 0$ với mọi $x \ge0$, $x \ne 1$ nên $-\left(\sqrt{x}-3\right)^2+9 \le 9$.<br> Vậy $P=\sqrt{x}\left(6-\sqrt{x}\right)$ và $P \le 9$ với mọi $x \ge0$, $x \ne 1$.</li></ol></div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 7:</b> <ol><li>Giải phương trình: $x^2+x-6=0$.</li><li>Gọi $x_1$, $x_2$ là hai nghiệm của phương trình $x^2-5x+6=0$. Không giải phương trình, hãy tính giá trị của biểu thức sau \[A=3x_1^2x_2+3x_1x_2^2. \]</li><li>Tháng thứ nhất, cả hai đội làm được $1\,200$ sản phẩm. Tháng thứ hai, đội $I$ làm vượt mức $20 \%$ và đội $II$ làm vượt mức $30 \%$ so với tháng thứ nhất. Vì vậy cả hai đội đã làm được $1\,525$ sản phẩm. Hỏi tháng thứ nhất, mỗi đội làm được bao nhiêu sản phẩm?</li></ol></div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> <ol><li>Phương trình: $x^2+x-6=0$ có $a=1$, $b=1$ và $c=-6$.<br> Ta có $\Delta=b^2-4ac=1^2-4\cdot 1\cdot (-6)=25&gt;0$.<br> Vì $\Delta&gt;0$ nên phương trình có hai nghiệm phân biệt<br>\begin{align*}
+				x_1&amp;= \dfrac{-b+\sqrt{\Delta}}{2a}=\dfrac{-1+\sqrt{25}}{2\cdot 1}=2;\\
+				x_2&amp;= \dfrac{-b-\sqrt{\Delta}}{2a}=\dfrac{-1-\sqrt{25}}{2\cdot 1}=-3.
+			\end{align*}</li><li>Ta có $\Delta=b^2-4ac=(-5)^2-4\cdot 1\cdot 6=1&gt;0$.<br> Vì $\Delta&gt;0$ nên phương trình có $2$ nghiệm phân biệt $x_1$, $x_2$.<br> Theo định lý Viète, ta có $\left\{\begin{aligned}&amp;x_1+x_2=5\\&amp;x_1x_2=6.\end{aligned}\right.$<br> Xét biểu thức đề bài, ta lại có<br>\begin{align*}
+				A&amp;= 3x_1^2x_2+3x_1x_2^2\\
+				&amp;= 3x_1x_2\cdot\left(x_1+x_2\right)\\
+				&amp;= 3\cdot 6\cdot 5\\
+				&amp;= 90.
+			\end{align*} Vậy $A=90$.</li><li>Gọi $x,y$ lần lượt là số sản phẩm làm được trong tháng thứ nhất của tổ $I$ và $II$ ($x,y\in\mathbb{N}$, $x&lt;1\,200$, $y&lt;1\,200$).<br> Theo đề bài, ta có hệ phương trình \[\left\{\begin{aligned}&amp;x+y=1\,200\\&amp;120\%\cdot x+130\%\cdot y=1\,525\end{aligned}\right.\ \text{hay}\ \left\{\begin{aligned}&amp;x+y=1\,200\\&amp;1{,}2x+1{,}3y=1\,525.\end{aligned}\right. \] Giải hệ phương trình, ta được $x=350$ và $y=850$ (thỏa mãn).<br> Vậy trong tháng thứ nhất, tổ $I$ và $II$ làm được số sản phẩm lần lượt là $350$ sản phẩm và $850$ sản phẩm.</li></ol></div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 8:</b> <b>($1{,}5$ điểm)</b> <ol><li>[a)] Giải phương trình $x^2+x-6=0$. <b><i>(Không giải trực tiếp bằng máy tính)</i></b></li><li>[b)] Gọi $x_1$, $x_2$ là hai nghiệm của phương trình $x^2-5x+6=0$. Không giải phương trình, hãy tính giá trị của biểu thức $A=3x_1^2 x_2+3 x_1 x_2^2$.</li><li>[c)]Tháng thứ nhất, cả hai đội làm được $1{\,}200$ sản phẩm. Tháng thứ hai, đội $I$ làm vượt mức $20 \%$ và đội $II$ làm vượt mức $30 \%$ so với tháng thứ nhất. Vì vậy cả hai đội đã làm được $1{\,}525$ sản phẩm. Hỏi tháng thứ nhất, mỗi đội làm được bao nhiêu sản phẩm?</li></ol></div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> <ol><li>[a)] Xét $x^2+x-6=0$<br> Ta có: $ \Delta=b^2-4ac=1^2-4 \cdot 1 \cdot(-6)=1+24=25&gt;0$.<br> Suy ra phương trình có hai nghiệm phân biệt:<br> $x_1=\dfrac{-b+\sqrt{\Delta}}{2 a}=\dfrac{-1+\sqrt{25}}{2\cdot 1}=2 $ và $x_2=\dfrac{-b-\sqrt{\Delta}}{2 a}=\dfrac{-1-\sqrt{25}}{2\cdot1}=-3$.<br> Vậy phương trình có hai nghiệm phân biệt $x=2$ và $x=-3$.</li><li>[b)] Phương trình $x^2-5 x+6=0$ có hai nghiệm phân biệt $x_1$, $x_2$.<br> Áp dụng định lí Viète ,ta có:<br> $\left\{\begin{aligned}&amp;x_1+x_2=-\dfrac{b}{a}=5\\&amp;x_1 \cdot x_2=\dfrac{c}{a}=6\end{aligned}\right.$.<br> Ta có: $A=3 x_1^2 x_2+3 x_1 x_2^2=3 x_1 x_2\left(x_1+x_2\right)=3 \cdot 6 \cdot 5=90$.<br> V ậy $A=90$.</li><li>[c)] Gọi $x$, $y$ lần lượt là số sản phẩm đội thứ $I$ và đội thứ $II$ làm được ở tháng thứ nhất (sản phẩm) $\left(x, y \in \mathbb{N}^{*}; x, y&lt;1200 \right)$.<br> Vì tháng thứ nhất, cả hai đội làm được $1{\,}200$ sản phẩm nên ta có $x+y=1{\,}200$ $\quad(1)$.<br> Trong tháng thứ hai: <ul><li>Đội $I$ làm vượt mức $20 \%$ so với tháng thứ nhất nên đội $I$ làm được $x+20 \% \cdot x=1,2 x$ (sán phầm).</li><li>Đội $II$ làm vượt mức $30 \%$ so với tháng thứ nhất nên đội $II$ làm được $y+30 \% y=1,3 y$ (sản phẩm).</li></ul> Vì tháng thứ hai, cả hai đội đã làm được $1{\,}525$ sản phẩm nên $1,2 x+1,3 y=1{\,}525$ $\quad (2)$.<br> Từ $\left(1\right)$ và $\left(2\right)$, ta có hệ phương trình: $\left\{\begin{aligned}&amp;x+y=1{\,}200\\&amp;1,2 x+1,3 y=1{\,}525\end{aligned}\right.$.<br> Giải hệ phương trình ta được $\left\{\begin{aligned}&amp;x=350\\&amp;y=850\end{aligned}\right.$ (thỏa mãn điều kiện).<br> Vậy ở tháng thứ nhất đội $I$ làm được $350$ sản phẩm và đội $II$ làm được $850$ sản phẩm.</li></ol></div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 9:</b> <ol><li>Rút gọn biểu thức $A=\sqrt{20}-\dfrac{5}{\sqrt{5}}$.</li><li>Giải phương trình $x^2+4x-5=0$.</li><li>Cho phương trình $x^2-2x-10=0$ có hai nghiệm $x_1$; $x_2$. Không giải phương trình, tính giá trị của biểu thức $T=3x_1+3x_2-x_1x_2$.</li></ol></div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> <ol><li>Ta có $A=\sqrt{20}-\dfrac{5}{\sqrt{5}}=\sqrt{2^2\cdot5}-\sqrt{5}=2\sqrt{5}-\sqrt{5}=\sqrt{5}$.</li><li>Ta có<br>\begin{align*}
+				&amp;x^2+4x-5=0\\
+				&amp;x^2-x+5x-5=0\\
+				&amp;x(x-1)+5(x-1)=0\\
+				&amp;(x+5)(x-1)=0.
+			\end{align*} <ul><li>$x+5=0$ suy ra $x=-5$.</li><li>$x-1=0$ suy ra $x=1$.</li></ul> Vậy phương trình có $2$ nghiệm $x=-5$; $x=1$.</li><li>Xét phương trình $x^2-2x-10=0$ có $a\cdot c=1\cdot(-10)=-10&lt;0$ nên phương trình có hai nghiệm phân biệt.<br> Áp dụng định li Viète, ta có $\left\{\begin{aligned}
+				&amp;x_1+x_2=-\dfrac{-2}{1}=2\\
+				&amp;x_1x_2=\dfrac{-10}{1}=-10.\\\end{aligned}\right.$<br> Ta có<br>\begin{align*}
+				T&amp;= 3x_1+3x_2-x_1x_2\\
+				&amp;= 3\left(x_1+x_2\right)-x_1x_2\\
+				&amp;= 3\cdot2-(-10)\\
+				&amp;= 6+10\\
+				&amp;= 16.
+			\end{align*} Vậy $T=16$.</li></ol></div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 10:</b> &thinsp; <ol><li>Giải phương trình $x-7=0$.</li><li>Giải hệ phương trình $\left\{\begin{aligned}&amp;x+4y=6 \\&amp; 3x-4y=2.\end{aligned}\right.$</li><li>Bình và An đi xe đạp điện từ $A$ đến $B$, khởi hành cùng một lúc. Biết vận tốc trung bình của An lớn hơn vận tốc trung bình của Bình là $5$ km/h, do đó An đến $B$ trước Bình $6$ phút. Biết quãng đường $AB$ là $10$ km . Tính vận tốc của mỗi xe.</li></ol></div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> <ol><li>Ta có $\begin{aligned}[t]
+				x-7&amp;=0 \\
+				x&amp;=7.
+			\end{aligned}$<br> Vậy phương trình có nghiệm $x=7$.</li><li>Ta có \begin{align*}
+					&amp; \left\{\begin{aligned}&amp;x+4y=6 \\&amp; 3x-4y=2\end{aligned}\right. \\
+					&amp; \left\{\begin{aligned}&amp;x+4y=6 \\&amp; 4x=8\end{aligned}\right. \\
+					&amp; \left\{\begin{aligned}&amp;2+4y=6 \\&amp; x=2\end{aligned}\right.\\
+					&amp; \left\{\begin{aligned}&amp;y=1\\&amp; x=2.\end{aligned}\right.
+			\end{align*} Vậy hệ phương trình có nghiệm $(x;y)=(2;1)$.</li><li>Gọi $x$ (km/h) là vận tốc trung bình của bạn Bình $(x&gt;0)$.<br> Khi đó vận tốc trung bình của An là $x+5$ (km/h).<br> Thời gian đi của Bình là $\dfrac{10}{x}(h)$, thời gian đi của An là $\dfrac{10}{x+5}(h)$.<br> Do An đến $B$ trước Bình 6 phút $\left(6\,(\text{phút})=\dfrac{1}{10}(h)\right)$ nên ta có \begin{align*}
+					\dfrac{10}{x}-\dfrac{10}{x+5}&amp;= \dfrac{1}{10}\\
+					\dfrac{10(x+5)}{x(x+5)}-\dfrac{10 x}{x(x+5)}&amp;= \dfrac{1}{10} \\
+					\dfrac{10 x+50-10 x}{x(x+5)}&amp;= \dfrac{1}{10} \\
+					\dfrac{50}{x(x+5)}&amp;= \dfrac{1}{10} \\
+					500&amp;= x(x+5) \\
+					x^2+5x-500&amp;= 0.
+			\end{align*} Giải phương trình ta được $x=20$ (thỏa mãn); $x=-25$ (không thỏa mãn).<br> Vậy vận tốc của Bình là $20$ (km/h), vận tốc của An là $25$ (km/h).</li></ol></div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 11:</b> Cho phương trình bậc hai $2x^2+3x-2=0$. <ol><li>Xác định các hệ số $a, b, c$ của phương trình.</li><li>Giải phương trình đã cho.</li></ol></div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> <ol><li>Ta có $a=2$; $b=3$; $c=-2$.</li><li>Ta có $\Delta=b^2-4 a c^{\prime}=3^2-4 \cdot 2 \cdot(-2)=25&gt;0$.<br> Vậy phương trình có hai nghiệm phân biệt là<br> $x_1=\dfrac{-3+\sqrt{25}}{2\cdot 2}=\dfrac{1}{2}$; $x_2=\dfrac{-3-\sqrt{25}}{2\cdot2}=-2$.</li></ol></div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 12:</b> [$1{,}0$ điểm] Cho phương trình $2x^2+11x+7=0$. <ol><li>Chứng minh phương trình trên có hai nghiệm phân biệt.</li><li>Gọi $x_1$, $x_2$ là hai nghiệm của phương trình trên. Tính giá trị của biểu thức \[
+			T=\left(x_1+x_2\right)^2+x_1x_2.
+		\]</li></ol></div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> <ol><li>Ta có $\Delta=11^2-4\cdot2\cdot7=65&gt;0$.<br> Do đó, phương trình có hai nghiệm phân biệt.</li><li>Theo định lý Viète, ta có $\left\{\begin{aligned}&amp;x_1+x_2=\dfrac{-11}{2} \\&amp;x_1\cdot x_2=\dfrac{7}{2}.\end{aligned}\right.$<br> Khi đó $T=\left(x_1+x_2\right)^2+x_1x_2=\left(\dfrac{-11}{2}\right)^2+\dfrac{7}{2}=\dfrac{135}{4}$.</li></ol></div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 13:</b> [$2{,}5$ điểm]&nbsp;<br> <ol class="paren-1"><li>Một ô tô đi từ Hà Nội đến Hải Phòng với vận tốc trung bình $60$&thinsp;km/h. Khi đi từ Hải Phòng về Hà Nội trên cùng quãng đường đó, do điều kiện thời tiết xấu nên ô tô đi với vận tốc trung bình $40$&thinsp;km/h. Biết thời gian ô tô đi từ Hà Nội đến Hải Phòng ít hơn thời gian ô tô đi từ Hải Phòng về Hà Nội là $1$ giờ, tính độ dài quãng đường ô tô đã đi từ Hà Nội đến Hải Phòng.</li><li>Để chuẩn bị cho năm mới, bạn Quốc đến cửa hàng mua một chiếc ba lô và một chiếc máy tính cầm tay với tổng giá tiền niêm yết là $885$ nghìn đồng. Hiện tại, cửa hàng đó đang triển khai chương trình giảm giá cho học sinh, sinh viên nên giá tiền của một chiếc ba lô giảm $20\%$ và giá tiền của một chiếc máy tính cầm tay giảm $25\%$ so với giá tiền niêm yết. Vì vậy, bạn Quốc chỉ phải trả $682$ nghìn đồng khi mua hai sản phẩm này. Hỏi giá tiền niêm yết của một chiếc ba lô và giá tiền niêm yết của một chiếc máy tính cầm tay là bao nhiêu?</li><li>Biết phương trình bậc hai $x^2+8x-6=0$ có hai nghiệm $x_1$ và $x_2$, tìm tất cả các giá trị của $m$ thỏa mãn $\dfrac{70-mx_1^2}{x_2}=x_1+mx_2$.</li></ol></div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> <ol class="paren-1"><li>Gọi $x$ là độ dài quãng đường từ Hà Nội đến Hải Phòng $\left(x&gt;0{,}\ x\colon \mathrm{km} \right) $.<br> Thời gian ô tô đi từ Hà Nội đến Hải Phòng là $\dfrac{x}{60}$&thinsp;(giờ).<br> Thời gian ô tô đi từ Hải Phòng đến Hà Nội là $\dfrac{x}{40}$&thinsp;(giờ).<br> Theo đề bài ta có phương trình $\dfrac{x}{40}-\dfrac{x}{60}=1 $.<br> Quy đồng và rút gọn phương trình, ta tìm được $x=120$&thinsp;(thỏa mãn).<br> Vậy độ dài quãng đường từ Hà Nội đến Hải Phòng là $120$&thinsp;km.</li><li>Gọi $x$, $y$ lần lượt là giá tiền niêm yết chiếc ba lô và máy tính cầm tay. ($0&lt;x{,}y&lt;885$, đơn vị: nghìn đồng)<br> Vì tổng giá tiền niêm yết là $885$ nghìn đồng nên ta có $x+y=885$.<br> Giá tiền chiếc ba lô sau khi đã giảm $20\%$ là $0{,}8x$ (nghìn).<br> Giá tiền chiếc máy tính cầm tay khi đã giảm $25\%$ là $0{,}75y$ (nghìn).<br> Vì số tiền phải trả lúc này là $682$ nghìn nên ta có phương trình $0{,}8x+0{,}75y=682$.<br> Lúc này ta có hệ phương trình $	\left\{\begin{aligned}&amp;x+y=885 \\ &amp;0{,}8x+0{,}75y=682.\end{aligned}\right.$<br> Giải hệ ta được $ \left\{\begin{aligned}&amp;x=365 \\ &amp;y=520\end{aligned}\right.\ \left( \text{thỏa mãn}\right)$.<br> Vậy giá tiền niêm yết chiếc ba lô và máy tính cầm tay lần lượt là $365$ (nghìn) và $520$ (nghìn).</li><li>Xét biểu thức \begin{align*}
+				&amp;\dfrac{70-mx_1^2}{x_2}=x_1+mx_2 \\ &amp; 70-mx_1^2=x_1x_2+mx_2^2\ \left(\text{do}\ x_2 \ne 0\right) \\
+				&amp; m\left(x_1^2+x_2^2 \right)+x_1x_2=70\\
+				&amp;m\left[\left( x_1+x_2\right)^2-2x_1x_2\right]+x_1x_2=70\quad (1)
+			\end{align*} Áp dụng định lý Viète cho phương trình $x^2+8x-6=0$, ta được $\left\{\begin{aligned}&amp;x_1+x_2=-\dfrac{b}{a}=-8\\&amp;x_1x_2=\dfrac{c}{a}=-6.\end{aligned}\right.$<br> Thay vào $(1)$ ta được $m\left[(-8)^2-2\cdot (-6) \right]-6=70$, tức $76m=76$ hay $m=1$.<br> Vậy với $m=1$ thì thỏa mãn điều kiện.</li></ol></div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 14:</b> Cho phương trình $2x^2 - 7x + 4 = 0$. <ol><li>Chứng minh phương trình trên có hai nghiệm phân biệt $x_{1}$, $x_{2}$.</li><li>Không giải phương trình, hãy tính giá trị của biểu thức $A = x_{1} \left(3x_{2} + x_{1}\right) + x_{2}^2$.</li></ol></div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> <ol><li>Ta có $\Delta = b^2 - 4\cdot a \cdot c = \left(-7\right)^2 - 4\cdot2\cdot4 = 17 &gt; 0$. <br>Suy ra phương trình trên có hai nghiệm phân biệt $x_1$, $x_2$.</li><li>Theo định lí Viète, ta có $\left\{\begin{aligned}&amp;S = x_1 + x_2 = -\dfrac{b}{a} = \dfrac{7}{2}\\&amp;P = x_1\cdot x_2 = \dfrac{c}{a} = 2.\end{aligned}\right.$ <br>Do đó \begin{align*}
+				A &amp;= x_{1} \left(3x_{2} + x_{1}\right) + x_{2}^2\\
+				&amp;= 3 \cdot x_1 \cdot x_2 + x_{1}^2 + x_{2}^2\\
+				&amp;= 3 \cdot x_1 \cdot x_2 + \left(x_{1} + x_{2}\right)^2 - 2 \cdot x_1 \cdot x_2\\
+				&amp;= 3P + S^2 - 2P\\
+				&amp;= S^2 + P\\
+				&amp;= \left(\dfrac{7}{2}\right)^2 + 2\\
+				&amp;= \dfrac{57}{4}.
+			\end{align*}</li></ol></div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 15:</b> [1,5 điểm]&nbsp; [9D4C3-1] <ol class="paren-1"><li>Rút gọn biểu thức $A=\left(\dfrac{-2}{x-1}+\dfrac{1}{\sqrt{x}-1}\right):\dfrac{2\sqrt{x}}{x+\sqrt{x}}$, với $x&gt;0$ và $x \ne 1$.</li><li>Cho phương trình $x^2-7x+5=0$, biết phương trình có hai nghiệm là $x_1$, $x_2$. Không giải phương trình, tính giá trị của biểu thức $P=\big|x_2-3 \big|+\sqrt{x_1+4}$.</li></ol></div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> <ol class="paren-1"><li>Điều kiện $x&gt;0$ và $x \ne 1$. \begin{align*}
+				A&amp;=  \left(\dfrac{-2}{x-1}+\dfrac{1}{\sqrt{x}-1}\right):\dfrac{2\sqrt{x}}{x+\sqrt{x}}\\
+				A&amp;= \left(\dfrac{-2}{\left(\sqrt{x}-1\right)\left(\sqrt{x}+1\right)}+\dfrac{\sqrt{x}+1}{\left(\sqrt{x}-1\right)\left(\sqrt{x}+1\right)}\right):\dfrac{2\sqrt{x}}{\sqrt{x}\left(\sqrt{x}+1\right)}\\
+				A&amp;= \dfrac{-2+\sqrt{x}+1}{\left(\sqrt{x}-1\right)\left(\sqrt{x}+1\right)}:\dfrac{2}{\sqrt{x}+1}\\
+				A&amp;= \dfrac{\sqrt{x}-1}{\left(\sqrt{x}-1\right)\left(\sqrt{x}+1\right)} \cdot \dfrac{\sqrt{x}+1}{2}\\
+				A&amp;= \dfrac{1}{2}.
+			\end{align*} Vậy $A=\dfrac{1}{2}$ với $x&gt;0$ và $x \ne 1$.</li><li>Do $x_1$, $x_2$ là hai nghiệm của phương trình $x^2-7x+5=0$ nên áp dụng định lý Viete ta có \[
+				\left\{\begin{aligned}&amp; x_1+x_2=7 \\ &amp; x_1x_2=5.\end{aligned}\right.
+			\] Do $x_1$ là nghiệm của phương trình $x^2-7x+5=0$ nên \begin{align*}
+				&amp;x_1^2-7x_1+5=0\\
+				&amp;x_1+4=x_1^2-6x_1+9\\
+				&amp;x_1+4=\left(x_1-3\right)^2\\
+				&amp;\sqrt{x_1+4} = \sqrt{\left(x_1-3\right)^2}\\
+				&amp;\sqrt{x_1+4} =\big|x_1-3 \big|.
+			\end{align*} Thay vào $P=\big|x_2-3 \big|+\sqrt{x_1+4}$, ta có<br> $P=\big|x_1-3 \big|+\big|x_2-3 \big|$.<br> Ta thấy $P \ge 0$ nên \begin{align*}
+				P^2&amp;= \left(x_1-3\right)^2+\left(x_2-3\right)^2+2\big|\left(x_1-3\right)\left(x_2-3\right)\big|\\
+				&amp;= \left(x_1^2+x_2^2\right)-6\left(x_1+x_2\right)+18+2\big|x_1x_2-3\left(x_1+x_2\right)+9\big|\\
+				&amp;= \left(x_1+x_2\right)^2-2x_1x_2-6\left(x_1+x_2\right)+18+2|5-3 \cdot 7+9|\\
+				&amp;= 7^2-4 \cdot 5-6 \cdot 7 +18+2 \cdot 7\\
+				&amp;=  29.
+			\end{align*} Vậy $P=\sqrt{29}$.</li></ol></div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 16:</b> <ol class="paren-1"><li>Cho hàm số $y=ax^2$. <ol><li>Tìm $a$, biết đồ thị hàm số đi qua điểm $A(2;-1)$.</li><li>Với $a$ vừa tìm được, tìm hoành độ các điểm thuộc đồ thị có tung độ bằng $-9$.</li></ol></li><li>Biết phương trình $x^2+9x+2=0$ có hai nghiệm âm phân biệt $x_1$, $x_2$. Không giải phương trình, hãy tính giá trị của biểu thức $A=\sqrt{-13x_1+2}-x_2$.</li></ol></div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> <ol class="paren-1"><li>\ <ol><li>Đồ thị hàm số $y=a x^2$ đi qua điểm ${A}(2 ;-1)$ nên thay tọa độ điểm $A$ vào hàm số, ta được $$
+				-1=a \cdot 2^2 \text { suy ra } a=\dfrac{-1}{2^2}=\dfrac{-1}{4} .
+				$$ Vậy $a=\dfrac{-1}{4}$.</li><li>Phương trình trở thành $y=\dfrac{-1}{4} x^2$.<br> Vì điểm cần tìm có tung độ bằng $-9$ nên ta có $$
+				\begin{aligned}
+					-9 &amp; =\dfrac{-1}{4} x^2 \\
+					x^2 &amp; =-9\div \dfrac{-1}{4} \\
+					x^2 &amp; =36
+				\end{aligned}
+				$$ Suy ra $x=6$; $x=-6$.<br> Vậy hoành độ các điểm thuộc đồ thị có tung độ bằng $-9$ là $x \in\{6 ;-6\}$.</li></ol></li><li>Xét phương trình $x^2+9 x+2=0$ có $\Delta=9^2-4\cdot 1\cdot 2=81-8=73&gt;0$ nên phương trình có hai nghiệm phân biệt $x_1$, $x_2$.<br> Áp dụng định li Viète, ta có $\left\{\begin{aligned}&amp;x_1+x_2=-\dfrac{9}{1}=-9 \\ &amp;x_1 x_2=\dfrac{2}{1}=2.\end{aligned}\right.$<br> Ta có $$
+			\begin{aligned}
+				A&amp;=\sqrt{-13 x_1+2}-x_2 \\
+				&amp; =\sqrt{(-9-4) x_1+2}-x_2.
+			\end{aligned}
+			$$ Thay $-9=x_1+x_2$ vào $A$ , ta được $$
+			\begin{aligned}
+				A&amp;=\sqrt{\left(x_1+x_2-4\right) x_1+2}-x_2 \\
+				&amp; =\sqrt{x_1^2+x_1 x_2-4 x_1+2}-x_2.
+			\end{aligned}
+			$$ Thay $2=x_1 x_2$ vào $A$ , ta được $$
+			\begin{aligned}
+				A&amp; =\sqrt{x_1^2+2-4 x_1+2}-x_2 \\
+				&amp; =\sqrt{\left(x_1^2-4 x_1+4\right)}-x_2 \\
+				&amp; =\sqrt{\left(x_1-2\right)^2}-x_2 \\
+				&amp; =\left|x_1-2\right|-x_2.
+			\end{aligned}
+			$$ Vì $x_1&lt;0$ nên $\left|x_1-2\right|=-\left(x_1-2\right)$, suy ra $$
+			A=-\left(x_1-2\right)-x_2=2-x_1-x_2=2-\left(x_1+x_2\right)=2-(-9)=11.
+			$$ Vậy $A=11$.</li></ol></div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 17:</b> [1,5 điểm] <ol class="paren-1"><li>Rút gọn biểu thức $A=\sqrt{\left(\sqrt{3}-2\right)^2}-\dfrac{3}{\sqrt{3}}+\sqrt{12}$.</li><li>Cho phương trình bậc hai (ẩn $x$) $2x^2+bx-3=0$. <ol class="paren-a"><li>Chứng tỏ rằng phương trình luôn có hai nghiệm phân biệt với mọi giá trị của $b$.</li><li>Tìm $b$ để phương trình có hai nghiệm $x_1$, $x_2$ sao cho $x_1+x_2=-5$.</li></ol></li></ol></div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> <ol class="paren-1"><li>Ta có<br>\begin{align*}
+				A &amp;=  \sqrt{\left(\sqrt{3}-2\right)^2}-\dfrac{3}{\sqrt{3}}+\sqrt{12}\\
+				&amp;=  \left|\sqrt{3}-2\right|-\sqrt{3}+2\sqrt{3}\\
+				&amp;= -\sqrt{3}+2-\sqrt{3}+2\sqrt{3}\\
+				&amp;=  2.
+			\end{align*}</li><li><ol class="paren-a"><li>Tính $\Delta=b^2-4ac=b^2-4\cdot 2\cdot (-3)=b^2+24$.<br> Vì $b^2\geq 0$ với mọi $b$ nên $b^2+24\geq 24&gt;0$ với mọi $b$.<br> Vậy phương trình đã cho luôn có hai nghiệm phân biệt với mọi giá trị của $b$.</li><li>Vì phương trình luôn có hai nghiệm phân biệt với mọi $b$, nên theo định lý Viète ta có $x_1+x_2=\dfrac{-b}{a}=\dfrac{-b}{2}$.<br> Theo đề bài ta có $x_1+x_2=-5$ nên $\dfrac{-b}{2}=-5$ suy ra $b=10$.</li></ol></li></ol></div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 18:</b> [1,5 điểm] Giải các phương trình và hệ phương trình sau <ol style="column-count: 3; -webkit-column-count: 3; column-gap: 20px; -webkit-column-gap: 20px;"><li>$(x-2)(2x+1)=0$;</li><li>$\dfrac{x-1}{x+1}+\dfrac{5}{3x}=1$;</li><li>$\left\{\begin{aligned}&amp; 2x+y=1 \\ &amp; x+2y=-4\end{aligned}\right.$.</li></ol></div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> <ol><li>Ta có $(x-2)(2x+1)=0$<br> $x-2=0$ hoặc $2x+1=0$<br> $x=2$ hoặc $x=\dfrac{-1}{2}$.<br> Vậy phương trình đã cho có nghiệm $x_1=2$; $x_2=\dfrac{-1}{2}$.</li><li>Điều kiện xác định $x\neq -1$, $x\neq 0$.<br> $\dfrac{x-1}{x+1}+\dfrac{5}{3x}=1\quad (1)$<br> Quy đồng mẫu và khử mẫu phương trình $(1)$ ta được<br> $3x(x-1)+5(x+1)=3x(x+1)\quad (2)$<br> Giải phương trình $(2)$<br> $3x^2-3x+5x+5-3x^2-3x=0$<br> $-x+5=0$<br> $x=5$ (thoả mãn điều kiện)<br> Vậy phương trình đã cho có nghiệm $x=5$.</li><li>$\left\{\begin{aligned}&amp; 2x+y=1 \\ &amp; x+2y=-4\end{aligned}\right.$<br> $\left\{\begin{aligned}&amp; 2x+y=1 \\ &amp; 2x+4y=-8\end{aligned}\right.$<br> $\left\{\begin{aligned}&amp; -3y=9 \\ &amp; 2x+y=1\end{aligned}\right.$<br> $\left\{\begin{aligned}&amp; y=-3 \\ &amp; 2x-3=1\end{aligned}\right.$<br> $\left\{\begin{aligned}&amp; y=-3 \\ &amp; x=2\end{aligned}\right.$.<br> Vậy hệ phương trình đã cho có nghiệm duy nhất $(2;-3)$.</li></ol></div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 19:</b> Không dùng máy tính cầm tay, giải phương trình, hệ phương trình sau: <ul style="column-count: 2; -webkit-column-count: 2; column-gap: 20px; -webkit-column-gap: 20px;"><li>$x^2 - 2x - 8 = 0$.</li><li>$\left\{\begin{aligned}&amp;x + 3y = 7\\&amp; 2x - 3y = - 4.\end{aligned}\right.$</li></ul></div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> <ol><li>Ta có $a = 1$; $b = -2$; $c = -8$.<br>\begin{align*}
+					\Delta &amp;= b^2 - 4ac\\
+					&amp;=  (-2)^2 - 4 \cdot 1	\cdot (-8)\\
+					&amp;= 36 &gt;0.
+			\end{align*} Suy ra phương trình đã cho có hai nghiệm phân biệt<br>\begin{align*}
+					x_1&amp;= \dfrac{-b - \sqrt{\Delta}}{2a} = \dfrac{2 - 6}{2} = -2.\\
+					x_2&amp;= \dfrac{-b + \sqrt{\Delta}}{2a} = \dfrac{2 + 6}{2} = 4.
+			\end{align*}</li><li>Ta có<br>\begin{align*}
+					&amp;\left\{\begin{aligned}&amp;x + 3y = 7\\&amp; 2x - 3y = - 4.\end{aligned}\right.\\
+					&amp;\left\{\begin{aligned}&amp;3x = 3\\&amp;x + 3y = 7\end{aligned}\right.\\
+					&amp;\left\{\begin{aligned}&amp;x = 1\\&amp;y = 2.\end{aligned}\right.
+			\end{align*} Vậy hệ phương trình đã cho có nghiệm duy nhất $(x; y) = (1; 2)$.</li></ol></div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 20:</b> <ol><li>Giải phương trình $x^2+9x+8=0$.</li><li>Giải hệ phương trình $\left\{\begin{aligned}
+			&amp;2x-y=3\\
+			&amp;x+y=3.\\\end{aligned}\right.$</li></ol></div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> <ol><li>Ta có $\Delta=9^2-4\cdot1\cdot8=81-32=49&gt;0$ nên phương trình có hai nghiệm phân biệt \[x_1=\dfrac{-9+\sqrt{49}}{2\cdot1}=-1;\,x_2=\dfrac{-9-\sqrt{49}}{2\cdot1}=-8.\] Vậy phương trình có hai nghiệm $x=-1$ và $x=-8$.</li><li>\begin{align*}
+				&amp;\left\{\begin{aligned}
+					&amp;2x-y=3\\
+					&amp;x+y=3\\\end{aligned}\right.\\
+				&amp;\Leftrightarrow \left\{\begin{aligned}
+					&amp;3x=6\\
+					&amp;x+y=3\\\end{aligned}\right.\\
+				&amp;\Leftrightarrow \left\{\begin{aligned}
+					&amp;x=2\\
+					&amp;x+2=3\\\end{aligned}\right.\\
+				&amp;\Leftrightarrow \left\{\begin{aligned}
+					&amp;x=2\\
+					&amp;y=1.\\\end{aligned}\right.
+			\end{align*} Vậy hệ phương trình có nghiệm $(x;y)=(2;1)$.</li></ol></div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 21:</b> <ol><li>Giải phương trình $\dfrac{x+1}{x-1} + \dfrac{x-1}{x+1} = \dfrac{3x+1}{(x-1)(x+1)}$.</li><li>Một gia đình dự định đi xem Lễ hội Pháo hoa Quốc tế Đà Nẵng $2025$ và vui chơi tại Khu Du lịch $S$. Theo niêm yết, tổng giá vé vui chơi cho $3$ người lớn và $2$ trẻ em là $4{,}2$ triệu đồng. Tuy nhiên, do mùa về đúng dịp khai mạc Lễ hội nên giá vé người lớn được giảm $20\%$ và giá vé trẻ em được giảm $25\%$ so với niêm yết. Vậy, thực tế gia đình đó chỉ phải trả số tiền vé là $3{,}3$ triệu đồng. Hỏi giá vé niêm yết của mỗi người lớn và mỗi trẻ em là bao nhiêu?</li></ol></div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> <ol><li>Điều kiện để phương trình có nghĩa là $x\neq \pm 1$.<br> Ta có \begin{align*}
+				\dfrac{x+1}{x-1} + \dfrac{x-1}{x+1} &amp;=  \dfrac{3x+1}{(x-1)(x+1)}\\
+				\dfrac{(x+1)^2+(x-1)^2}{(x-1)(x+1)}&amp;=  \dfrac{3x+1}{(x-1)(x+1)}\\
+				x^2+2x+1+x^2-2x+1&amp;= 3x+1\\
+				2x^2-3x+1&amp;= 0.
+			\end{align*} Giải phương trình ta được $x=1$ và $x=\dfrac{1}{2}$.<br> Đối chiếu điều kiện ta thấy phương trình đã cho chỉ có một nghiệm $x=\dfrac{1}{2}$.</li><li>Gọi $x$, $y$ lần lượt là giá vé của người lớn và trẻ em. Điều kiện $x,y\in\mathbb{N}^*; x,y\leq 4{,}2$. Đơn vị triệu đồng.<br> Theo đề ta có hệ phương trình \begin{align*}
+				&amp;\left\{\begin{aligned}&amp;3x+2y=4{,}2\\&amp;3x\cdot 80\%+2y\cdot75\%=3{,}3\end{aligned}\right.\\
+				&amp;\left\{\begin{aligned}&amp;3x+2y=4{,}2\\&amp;2{,}4x+1{,}5y=3{,}3.\end{aligned}\right.
+			\end{align*} Giải hệ phương trình ta được $x=1$ và $y=0{,}6$.<br> Vậy giá vé người lớn là $1$ triệu đồng, giá vé trẻ em là $6$ trăm ngàn đồng mỗi vé.</li></ol></div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 22:</b> <b><i> ($2{,}0$ điểm)</i></b> <ol><li>Giải phương trình $(2x+6)(5-x)=0$.</li><li>Rút gọn biểu thức $A=\dfrac{x-3\sqrt x}{\sqrt x+2}:\left(\dfrac{x-2}{x+2\sqrt x}-\dfrac{\sqrt x-1}{\sqrt x}+\dfrac{\sqrt x+1}{\sqrt x+2}\right)$, với $x&gt;0$.</li><li>Cho phương trình $2x^2-10x+3=0$ có hai nghiệm $x_1$, $x_2$ với $x_1 &gt; x_2$. Không giải phương trình, tính giá trị của biểu thức $T=\dfrac{\sqrt{24x_1-5}+2x_2+2026}{25-2x_1-8x_2}$.</li></ol></div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> <ol><li>Để giải phương trình trên ta giải hai phương trình sau: <ol><li>$2x+6=0$ suy ra $x=-3$.</li><li>$5-x=0$ suy ra $x=5$.</li></ol> Vậy phương trình có hai nghiệm là $x=-3$ và $x=5$.</li><li>Với $x &gt; 0$ ta có $$\begin{aligned}
+				A&amp;=\dfrac{x-3\sqrt x}{\sqrt x+2}:\left(\dfrac{x-2}{x+2\sqrt x}-\dfrac{\sqrt x-1}{\sqrt x}+\dfrac{\sqrt x+1}{\sqrt x+2}\right)\\
+				&amp;=\dfrac{x-3\sqrt x}{\sqrt x+2}:\left[\dfrac{x-2}{\sqrt x(\sqrt x+2)}-\dfrac{(\sqrt x-1)(\sqrt x+2)}{\sqrt x(\sqrt x+2)}+\dfrac{\sqrt x(\sqrt x+1)}{\sqrt x(\sqrt x+2)}\right]\\
+				&amp;=\dfrac{x-3\sqrt x}{\sqrt x+2}:\left[\dfrac{x-2}{\sqrt x(\sqrt x+2)}-\dfrac{x+\sqrt x-2}{\sqrt x(\sqrt x+2)}+\dfrac{x+\sqrt x}{\sqrt x(\sqrt x+2)}\right]\\
+				&amp;=\dfrac{x-3\sqrt x}{\sqrt x+2}:\dfrac{x-2-(x+\sqrt x-2)+(x+\sqrt x)}{\sqrt x(\sqrt x+2)}\\
+				&amp;=\dfrac{x-3\sqrt x}{\sqrt x+2}:\dfrac{x-2-x-\sqrt x+2+x+\sqrt x}{\sqrt x(\sqrt x+2)}\\
+				&amp;=\dfrac{x-3\sqrt x}{\sqrt x+2}:\dfrac x{\sqrt x(\sqrt x+2)}\\
+				&amp;=\dfrac{\sqrt x(\sqrt x-3)}{\sqrt x+2}\cdot\dfrac{\sqrt x(\sqrt x+2)}x
+				=\sqrt x-3.
+			\end{aligned}$$ Vậy $A = \sqrt{x} - 3$ với $x &gt; 0$.</li><li>Xét phương trình $2x^2-10x+3=0$ có hai nghiệm $x_1$, $x_2$. Áp dụng định lý Viète ta có $\left\{\begin{aligned}x_1+x_2 &amp;=5\\ x_1x_2 &amp;=\dfrac 32.\end{aligned}\right.$<br> Do đó $x_1&gt;0$, $x_2&gt;0$. Vì $x_1$ là nghiệm của phương trình nên ta có $$\begin{aligned}
+				&amp;2x_1^2-10x_1+3=0\\
+				&amp;4x_1^2-20x_1+6=0\\
+				&amp;4x_1^2+4x_1+1=24x_1-5\\
+				&amp;24x_1-5=(2x_1+1)^2.
+			\end{aligned}$$ Suy ra $\sqrt{24x_1 - 5} = 2x_1 + 1$ (do $x_1 &gt; 0$).<br> Suy ra $\sqrt{24x_1-5}+2x_2+2026=2x_1+2x_2+2027=2(x_1+x_2)+2027=2.5+2027=2037$.<br> Ta có $(x_1-x_2)^2=(x_1+x_2)^2-4x_1x_2=5^2-4.\dfrac 32=19$.<br> Mà $x_1&gt;x_2$ nên $x_1-x_2=\sqrt{19}$.<br> Từ $x_1+x_2=5$ suy ra $x_1=5-x_2$. Do đó $$25-2x_1-8x_2=5(5-x_2)-2x_1-3x_2=5x_1-2x_1-3x_2=3(x_1-x_2)=3\sqrt{19}.$$ Vậy ta có $T=\dfrac{2037}{3\sqrt{19}}$.</li></ol></div></div></div>
+<div class="question"><div class="question-text"><div class="tp"><b>Câu 23:</b> <ol class="paren-a"><li>Đầu năm học mới, hai bạn Nam và Hùng cùng đi mua bút và vở. Nam mua $10$ cái bút và $15$ quyển vở hết $200$ nghìn đồng, Hùng mua $7$ cái bút và $14$ quyển vở hết $175$ nghìn đồng. Tính giá của mỗi chiếc bút và giá của mỗi quyển vở (biết giá của mỗi chiếc bút là như nhau và giá của mỗi quyển vở là như nhau).</li><li>Tháng $1$ năm $2025$, tập đoàn ô tô X sản xuất được $100$ xe ô tô. Nhận thấy nhu cầu thị trường tăng lên, tháng $2$ tập đoàn đã tăng số lượng sản xuất ô tô lên $x\%$ so với tháng $1$. Tháng $3$, tập đoàn tiếp tục tăng số lượng sản xuất ô tô lên $2x\%$ so với tháng $2$. Biết số lượng ô tô sản xuất trong tháng $3$ là $132$ xe. Tính $x$.</li><li>Cho phương trình $x^2-3x+1=0$ có hai nghiệm $x_1$, $x_2$. Không giải phương trình, tính giá trị của biểu thức $P=\dfrac{\left|7x_2-3x_1^2\right|}{x_1^2+x_2^2+x_1x_2}$.</li></ol></div></div><div class="options"><textarea class="essay-input" placeholder="Làm bài tự luận tại đây (Hoặc làm trên giấy tùy yêu cầu của GV)..."></textarea></div><div class="solution-box"><div class="tp"><b>Lời giải chi tiết:</b> <ol class="paren-a"><li>Gọi giá tiền mỗi chiếc bút là $x$ (nghìn đồng) và giá tiền mỗi quyển vở là $y$ (nghìn đồng) ($x&gt;0,\, y&gt;0$).<br> Nam mua $10$ chiếc bút và $15$ quyển vở hết $200$ nghìn đồng nên ta có phương trình: $10x + 15y = 200$. $(1)$<br> Hùng mua $7$ chiếc bút và $14$ quyển vở hết $175$ nghìn đồng nên ta có phương trình: $7x + 14y = 175$. $(2)$<br> Từ $(1)$ và $(2)$, ta có hệ phương trình<br>\begin{align*}
+				&amp;\left\{\begin{aligned}
+					&amp;10x + 15y = 200 \\
+					&amp;7x + 14y = 175
+				\end{aligned}\right.\\
+				&amp;\left\{\begin{aligned}
+					&amp;2x + 3y = 40 \\
+					&amp;x + 2y = 25
+				\end{aligned}\right.\\
+				&amp;\left\{\begin{aligned}
+					&amp;2x + 3y = 40 \\
+					&amp;2x + 4y = 50
+				\end{aligned}\right.\\
+				&amp;\left\{\begin{aligned}
+					&amp;2x + 3y = 40 \\
+					&amp;-y = -10
+				\end{aligned}\right.\\
+				&amp;\left\{\begin{aligned}
+					&amp;2x + 3y = 40 \\
+					&amp;y = 10
+				\end{aligned}\right.\\
+				&amp;\left\{\begin{aligned}
+					&amp;x = 5 \\
+					&amp;y = 10.
+				\end{aligned}\right.
+			\end{align*} Vậy giá mỗi chiếc bút là $5$ nghìn đồng và giá mỗi quyển vở là $10$ nghìn đồng.</li><li>Số xe sản xuất trong tháng $2$ là $100\left(1+\dfrac{x}{100}\right) = 100+x$ (xe).<br> Số xe sản xuất trong tháng $3$ là $(100+x)\left(1+\dfrac{2x}{100}\right)$ (xe).<br> Theo đề bài, ta có phương trình<br>\begin{align*}
+				&amp;(100+x)\left(1+\dfrac{2x}{100}\right) = 132 \\
+				&amp;100 + 3x + \dfrac{x^2}{50} = 132 \\
+				&amp;5000 + 150x + x^2 = 6600 \\
+				&amp;x^2+150x-1600=0.
+			\end{align*} Giải phương trình ta được $\left[\begin{aligned}&amp;x=10 \text{ (nhận)} \\ &amp;x=-160 \text{ (loại)}\end{aligned}\right.$.<br> Vậy $x=10$.</li><li>Phương trình $x^2-3x+1=0$ có $\Delta = (-3)^2 - 4\cdot 1\cdot 1 = 5 &gt; 0$ nên có hai nghiệm phân biệt $x_1$, $x_2$.<br> Theo định lí Viète, ta có $\left\{\begin{aligned}&amp;x_1+x_2=3 \\ &amp;x_1x_2=1\end{aligned}\right.$.<br> Ta có $x_1^2+x_2^2+x_1x_2 = (x_1+x_2)^2 - 2x_1x_2 + x_1x_2 = (x_1+x_2)^2 - x_1x_2 = 3^2 - 1 = 8$.<br> Đặt $A=7x_2 - 3x_1^2$ và $B=7x_1 - 3x_2^2$.<br> Ta có $A + B = 7(x_1+x_2) - 3(x_1^2+x_2^2) = 7(x_1+x_2) - 3\left((x_1+x_2)^2 - 2x_1x_2\right)=7\cdot 3 - 3\cdot 7 = 0$.<br> Do đó, $B = -A$, suy ra $\left|A\right| = \left|B\right|$.<br> Ta có<br>\begin{align*}
+				A^2 &amp;=  \left|A\cdot B\right| = \left|(7x_2 - 3x_1^2)\cdot (7x_1 - 3x_2^2)\right|\\
+				&amp;=  \left|49x_1x_2 - 21(x_1^3 + x_2^3) + 9x_1^2x_2^2\right|\\
+				&amp;=  \left|49\cdot 1 - 21\left(x_1+x_2\right)\left(x_1^2+x_2^2-x_1x_2\right) + 9\cdot 1^2\right|\\
+				&amp;=  \left|49 - 21(x_1+x_2)\left[(x_1+x_2)^2-3x_1x_2\right] + 9\right|\\
+				&amp;=  \left|49 - 21\cdot 3\cdot (3^2-3) + 9\right|\\
+				&amp;=  \left|49 - 21\cdot 3\cdot 6 + 9\right|\\
+				&amp;=  320.
+			\end{align*} Do đó, $\left|A\right| = \sqrt{320} = 8\sqrt{5}$.<br> Vậy $P = \dfrac{\left|7x_2-3x_1^2\right|}{x_1^2+x_2^2+x_1x_2} = \dfrac{8\sqrt{5}}{8} = \sqrt{5}$.</li></ol></div></div></div>
+        <button type="button" class="submit-btn" id="submitBtn" onclick="submitQuiz()">Nộp Bài</button>
+        <button type="button" class="submit-btn" id="viewSolBtn" onclick="showPasswordPrompt()" style="background: #17a2b8;">Xem Đáp Án & Lời Giải</button>
+    </form>
+    
+    <div id="result"></div>
+    
+    <div id="passwordPrompt">
+        <h4>Mở Khóa Lời Giải</h4>
+        <p style="color: #856404; font-size: 14px; margin-top: 0;">Nhập mật khẩu từ Giáo viên để xem đáp án chi tiết.</p>
+        <input type="password" id="solPassword" placeholder="Nhập mật khẩu...">
+        <button type="button" onclick="checkPassword()">Xem</button>
+    </div>
+
+    <footer class="author-footer">Liên hệ Nguyễn Tiến Vũ - 0984693719</footer>
+
+    <script>
+        const ua = navigator.userAgent || navigator.vendor || window.opera;
+        if ((ua.indexOf("FBAN") === -1) && (ua.indexOf("FBAV") === -1) && (ua.indexOf("Zalo") === -1)) {
+            document.getElementById("zaloWarning").style.display = "none";
+        }
+
+        const GAS_URL = ""; 
+        const correctAnswers = {};
+        let isSubmitted = false;
+        
+        function moveNext(current, nextId) {
+            if (current.value.length > 1) current.value = current.value.slice(0, 1);
+            if (current.value.length === 1 && nextId) document.getElementById(nextId).focus();
+        }
+        function movePrev(e, current, prevId) {
+            if (e.key === "Backspace" && current.value === "" && prevId) document.getElementById(prevId).focus();
+        }
+
+        // =====================================================================
+        // LƯU TRẠNG THÁI (tải lại trang không mất bài, không reset đồng hồ)
+        // Thêm ?reset=1 vào đường dẫn để xóa trạng thái khi giáo viên muốn thử lại.
+        // =====================================================================
+        function hashStr(str) { let h = 5381; for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+        const STORE_KEY = 'quizstate:v2:' + location.pathname + '|' + document.title + '|' + hashStr(JSON.stringify(correctAnswers) + '|' + 90);
+        if (/[?&]reset=1(&|$)/.test(location.search)) { try { localStorage.removeItem(STORE_KEY); } catch (e) {} }
+
+        function loadState() { try { return JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (e) { return null; } }
+        let state = loadState() || {};
+        function saveState(patch) {
+            Object.assign(state, patch);
+            try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}   // bị chặn lưu (chế độ riêng tư...) thì chạy bằng bộ nhớ tạm
+        }
+        function newId() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2, 10)); }
+
+        const DURATION_MS = 90 * 60 * 1000;
+        if (!state.endTime) saveState({ endTime: Date.now() + DURATION_MS });
+        if (!state.attemptId) saveState({ attemptId: newId() });
+
+        function formFields() { return Array.from(document.querySelectorAll('#studentName, #studentClass, #quizForm input, #quizForm textarea')); }
+        function collectAnswers() { return formFields().map(el => (el.type === 'radio' || el.type === 'checkbox') ? (el.checked ? 1 : 0) : el.value); }
+        function restoreAnswers(arr) {
+            const f = formFields();
+            if (!Array.isArray(arr) || arr.length !== f.length) return;
+            f.forEach((el, i) => { if (el.type === 'radio' || el.type === 'checkbox') el.checked = !!arr[i]; else el.value = arr[i]; });
+        }
+
+        let saveTimer;
+        function scheduleSave() {
+            if (isSubmitted) return;
+            clearTimeout(saveTimer);
+            saveTimer = setTimeout(() => saveState({ answers: collectAnswers() }), 250);
+        }
+        document.addEventListener('input', scheduleSave);
+        document.addEventListener('change', scheduleSave);
+        window.addEventListener('pagehide', () => { if (!isSubmitted) saveState({ answers: collectAnswers() }); });
+
+        const resDiv = document.getElementById('result');
+        function showResult(html) { resDiv.style.display = 'block'; resDiv.innerHTML = html; }
+        function lockForm() {
+            document.getElementById('submitBtn').style.display = 'none';
+            document.querySelectorAll('#quizForm input, #quizForm textarea, #studentName, #studentClass').forEach(el => el.disabled = true);
+        }
+        const scoreSpan = s => `<span style="font-size: 24px; color: red;">${s}</span>`;
+
+        // Gửi kết quả; mất mạng thì giữ lại và tự gửi lại (khi có mạng, hoặc mỗi 15 giây)
+        let sending = false;
+        function sendPayload() {
+            const finalScoreString = state.finalScore;
+            if (!GAS_URL) {
+                saveState({ sent: true });
+                showResult(`Đã chấm xong (chưa cấu hình nơi nhận kết quả).<br>Điểm của bạn: ${scoreSpan(finalScoreString)}`);
+                return;
+            }
+            if (sending) return;
+            sending = true;
+            fetch(GAS_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                keepalive: true,
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams(state.payload)
+            }).then(() => {
+                sending = false;
+                saveState({ sent: true });
+                showResult(`Nộp bài thành công!<br>Điểm của bạn: ${scoreSpan(finalScoreString)}`);
+            }).catch(() => {
+                sending = false;
+                showResult(`Đã chấm xong nhưng <b>chưa gửi được</b> kết quả (mạng yếu).<br>Em hãy giữ nguyên trang này, bài sẽ tự gửi lại khi có mạng.<br>Điểm của bạn: ${scoreSpan(finalScoreString)}`);
+            });
+        }
+        function retryPending() { if (state.submitted && !state.sent) sendPayload(); }
+        window.addEventListener('online', retryPending);
+        setInterval(retryPending, 15000);
+
+        // Đồng hồ tính theo giờ kết thúc nên không lệch khi tab ở nền hoặc điện thoại khóa màn hình
+        const timerEl = document.getElementById("timer");
+        let timeoutFired = false;
+        const countdown = setInterval(tick, 500);
+        document.addEventListener('visibilitychange', tick);
+        function tick() {
+            if (isSubmitted) { clearInterval(countdown); return; }
+            const remain = Math.ceil((state.endTime - Date.now()) / 1000);
+            if (remain <= 0) {
+                if (timeoutFired) return;
+                timeoutFired = true;
+                clearInterval(countdown);
+                timerEl.innerHTML = "HẾT GIỜ!";
+                alert("Đã hết thời gian làm bài. Hệ thống tự động nộp bài!");
+                submitQuiz(true);
+            } else {
+                const m = Math.floor(remain / 60), s = remain % 60;
+                timerEl.innerHTML = m.toString().padStart(2, '0') + ":" + s.toString().padStart(2, '0');
+            }
+        }
+
+        // Khôi phục khi mở lại trang
+        restoreAnswers(state.answers);
+        if (state.submitted) {
+            isSubmitted = true;
+            lockForm();
+            timerEl.innerHTML = "ĐÃ NỘP BÀI";
+            if (state.sent) showResult(`Nộp bài thành công!<br>Điểm của bạn: ${scoreSpan(state.finalScore)}`);
+            else { showResult('Đang gửi lại kết quả...'); retryPending(); }
+        } else {
+            tick();
+        }
+
+        function submitQuiz(autoSubmit = false) {
+            if (isSubmitted) return;
+            const name = document.getElementById('studentName').value.trim();
+            const className = document.getElementById('studentClass').value.trim();
+            
+            if (!autoSubmit && (!name || !className)) {
+                alert("Vui lòng nhập đầy đủ Họ tên và Lớp trước khi nộp!");
+                return;
+            }
+
+            isSubmitted = true;
+            if (typeof timerEl !== 'undefined' && timerEl) {
+                timerEl.innerHTML = "ĐÃ NỘP BÀI";
+            }
+            
+            const form = document.getElementById('quizForm');
+            let score = 0;
+            
+            let payload = {
+                'name': name || "Vô danh (Hết giờ)",
+                'className': className || "N/A"
+            };
+
+            for (let i = 1; i <= 0; i++) {
+                const qName = `P1_Cau_${i}`;
+                const selected = form.querySelector(`input[name="${qName}"]:checked`);
+                let ans = selected ? selected.value : "K";
+                const correctVal = correctAnswers[qName];
+                
+                let isCorrect = (selected && selected.value === correctVal);
+                if (isCorrect) score += 0.25;
+                
+                let statusStr = isCorrect ? "Đúng" : (selected ? "Sai" : "K");
+                payload[qName] = `${ans} (${statusStr})`;
+            }
+
+            const labels_tf = ['a', 'b', 'c', 'd'];
+            for (let i = 1; i <= 0; i++) {
+                let correctCount = 0;
+                let questionDetail = [];
+                
+                labels_tf.forEach(l => {
+                    const qName = `P2_Cau_${i}_${l}`;
+                    if (correctAnswers[qName]) {
+                        const selected = form.querySelector(`input[name="${qName}"]:checked`);
+                        let ans = selected ? selected.value : "K";
+                        const correctVal = correctAnswers[qName];
+                        let isSubCorrect = (selected && selected.value === correctVal);
+                        if (isSubCorrect) correctCount++;
+                        
+                        let subStatus = isSubCorrect ? "Đ" : (selected ? "S" : "-");
+                        questionDetail.push(`${l}:${ans}(${subStatus})`);
+                    }
+                });
+                
+                let p2ScoreEarned = 0;
+                if (correctCount === 1) p2ScoreEarned = 0.1;
+                else if (correctCount === 2) p2ScoreEarned = 0.25;
+                else if (correctCount === 3) p2ScoreEarned = 0.5;
+                else if (correctCount === 4) p2ScoreEarned = 1.0;
+                
+                score += p2ScoreEarned;
+                payload[`P2_Cau_${i}`] = `[${correctCount} ý đúng] ${questionDetail.join(' ')}`;
+            }
+
+            for (let i = 1; i <= 0; i++) {
+                const qName = `P3_Cau_${i}`;
+                if (correctAnswers[qName]) {
+                    let ans = "";
+                    for (let j = 1; j <= 12; j++) {
+                        const box = document.getElementById(`${qName}_${j}`);
+                        if (box && box.value) ans += box.value;
+                    }
+                    
+                    let studentAns = ans.replace(/,/g, '.').replace(/\s+/g, '');
+                    let trueAns = correctAnswers[qName].replace(/,/g, '.').replace(/\s+/g, '');
+                    let isCorrect = (studentAns === trueAns && studentAns !== "");
+                    
+                    if (isCorrect) score += 0.5;
+                    
+                    let statusStr = isCorrect ? "Đúng" : (studentAns !== "" ? "Sai" : "K");
+                    payload[qName] = `${studentAns || 'Bỏ trống'} (${statusStr})`;
+                }
+            }
+
+            const finalScoreString = `${score.toFixed(2)}/0`;
+            payload['score'] = score.toFixed(2);
+            payload['maxScore'] = '0';
+            payload['attemptId'] = state.attemptId;   // để Apps Script bỏ các lần gửi trùng
+
+            lockForm();
+            saveState({ answers: collectAnswers(), submitted: true, sent: false, payload: payload, finalScore: finalScoreString });
+            showResult('Đã chấm xong, đang gửi kết quả...');
+            sendPayload();
+        }
+
+        function showPasswordPrompt() {
+            document.getElementById('passwordPrompt').style.display = 'block';
+            document.getElementById('viewSolBtn').style.display = 'none';
+            document.getElementById('passwordPrompt').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function checkPassword() {
+            const entered = document.getElementById('solPassword').value;
+            if (entered === "0984693719") {
+                document.getElementById('passwordPrompt').style.display = 'none';
+                revealSolutions();
+            } else {
+                alert("Mật khẩu không chính xác! Vui lòng liên hệ Giáo viên.");
+            }
+        }
+
+        function revealSolutions() {
+            isSubmitted = true;
+            
+            document.getElementById('submitBtn').style.display = 'none';
+            const allInputs = document.querySelectorAll('#quizForm input, #quizForm textarea');
+            allInputs.forEach(input => input.disabled = true);
+
+            const form = document.getElementById('quizForm');
+            
+            for (let i = 1; i <= 0; i++) {
+                const qName = `P1_Cau_${i}`;
+                const correctVal = correctAnswers[qName];
+                const allRadios = form.querySelectorAll(`input[name="${qName}"]`);
+                allRadios.forEach(radio => {
+                    const lbl = radio.closest('label');
+                    if (radio.value === correctVal) {
+                        lbl.style.backgroundColor = '#d4edda';
+                        lbl.style.borderColor = '#28a745';
+                    } else if (radio.checked) {
+                        lbl.style.backgroundColor = '#f8d7da';
+                        lbl.style.borderColor = '#dc3545';
+                    } else {
+                        lbl.style.opacity = '0.5';
+                    }
+                });
+            }
+
+            const labels_tf = ['a', 'b', 'c', 'd'];
+            for (let i = 1; i <= 0; i++) {
+                labels_tf.forEach(l => {
+                    const qName = `P2_Cau_${i}_${l}`;
+                    if (correctAnswers[qName]) {
+                        const correctVal = correctAnswers[qName];
+                        const allRadios = form.querySelectorAll(`input[name="${qName}"]`);
+                        allRadios.forEach(radio => {
+                            const lbl = radio.closest('label');
+                            if (radio.value === correctVal) {
+                                lbl.style.backgroundColor = '#d4edda';
+                                lbl.style.color = '#155724';
+                            } else if (radio.checked) {
+                                lbl.style.backgroundColor = '#f8d7da';
+                                lbl.style.color = '#721c24';
+                            } else {
+                                lbl.style.opacity = '0.5';
+                            }
+                        });
+                    }
+                });
+            }
+
+            for (let i = 1; i <= 0; i++) {
+                const qName = `P3_Cau_${i}`;
+                if (correctAnswers[qName]) {
+                    let ans = "";
+                    let boxes = [];
+                    for (let j = 1; j <= 12; j++) {
+                        const box = document.getElementById(`${qName}_${j}`);
+                        if (box) {
+                            boxes.push(box);
+                            if (box.value) ans += box.value;
+                        }
+                    }
+                    
+                    let studentAns = ans.replace(/,/g, '.').replace(/\s+/g, '');
+                    let trueAns = correctAnswers[qName].replace(/,/g, '.').replace(/\s+/g, '');
+                    let isCorrect = (studentAns === trueAns && studentAns !== "");
+                    
+                    boxes.forEach(box => {
+                        if (isCorrect) {
+                            box.style.backgroundColor = '#d4edda';
+                            box.style.borderColor = '#28a745';
+                            box.style.color = '#155724';
+                        } else {
+                            box.style.backgroundColor = '#f8d7da';
+                            box.style.borderColor = '#dc3545';
+                            box.style.color = '#721c24';
+                        }
+                    });
+
+                    const group = document.querySelector(`#${qName}_1`).closest('.options');
+                    let correctDiv = document.createElement('div');
+                    correctDiv.style.marginTop = '10px';
+                    correctDiv.innerHTML = `<span style="color:#28a745; font-weight:bold; font-size:16px;">Đáp án đúng: ${correctAnswers[qName]}</span>`;
+                    group.appendChild(correctDiv);
+                }
+            }
+
+            const solutions = document.querySelectorAll('.solution-box');
+            solutions.forEach(box => box.style.display = 'block');
+
+            // Chuẩn hóa lại SVG vừa hiện ra (lúc này mới đo được kích thước)
+            initMedia();
+            if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise().then(initMedia);
+        }
+
+        const MEDIA_SCOPE = '.question, .solution-box';
+        // =====================================================================
+        // XỬ LÝ SVG / ẢNH (dùng chung cho quiz và trình chiếu)
+        // Mỗi template khai báo trước: const MEDIA_SCOPE = '.vung-chua-hinh, ...';
+        // =====================================================================
+        const MEDIA_SVG_SEL = MEDIA_SCOPE.split(',').map(s => s.trim() + ' svg').join(', ');
+        const MEDIA_ALL_SEL = MEDIA_SCOPE.split(',').map(s => s.trim()).flatMap(s => [s + ' svg', s + ' img']).join(', ');
+
+        // Chỉ nhận số thuần hoặc "px"; "10cm", "50%", "auto"... trả về NaN để không đọc sai đơn vị
+        function svgNum(v) {
+            if (v == null) return NaN;
+            const m = String(v).trim().match(/^([0-9]*\.?[0-9]+)(px)?$/i);
+            return m ? parseFloat(m[1]) : NaN;
+        }
+
+        // Đổi id trong từng SVG thành duy nhất để các hình không dùng nhầm clipPath/marker/gradient của nhau
+        let __svgSeq = 0;
+        function uniquifySvgIds(svg) {
+            if (svg.dataset.idsDone) return;
+            svg.dataset.idsDone = '1';
+            const withId = svg.querySelectorAll('[id]');
+            if (!withId.length) return;
+            const prefix = 'svg' + (++__svgSeq) + '_';
+            const map = {};
+            withId.forEach(n => { map[n.id] = prefix + n.id; });
+            const ids = Object.keys(map);
+            const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const urlRe = /url\(\s*(['"]?)#([^)'"\s]+)\1\s*\)/g;
+            const fixUrls = str => str.replace(urlRe, (m, q, id) => map[id] ? `url(${q}#${map[id]}${q})` : m);
+
+            svg.querySelectorAll('*').forEach(n => {
+                if (n.tagName.toLowerCase() === 'style') {
+                    let css = fixUrls(n.textContent);
+                    css = css.replace(new RegExp('#(' + ids.map(esc).join('|') + ')(?![\\w-])', 'g'), '#' + prefix + '$1');
+                    n.textContent = css;
+                    return;
+                }
+                Array.from(n.attributes).forEach(a => {
+                    if (a.name === 'id' || a.value.indexOf('#') < 0) return;
+                    if ((a.name === 'href' || a.name === 'xlink:href') && a.value.charAt(0) === '#') {
+                        const id = a.value.slice(1);
+                        if (map[id]) n.setAttribute(a.name, '#' + map[id]);
+                    } else {
+                        const nv = fixUrls(a.value);
+                        if (nv !== a.value) n.setAttribute(a.name, nv);
+                    }
+                });
+            });
+            withId.forEach(n => { n.id = map[n.id]; });
+        }
+
+        // Chuẩn hóa SVG: id duy nhất + thêm viewBox nếu thiếu để SVG co giãn đúng
+        function normalizeSvgs() {
+            document.querySelectorAll(MEDIA_SVG_SEL).forEach(svg => {
+                if (svg.closest('mjx-container')) return;
+                uniquifySvgIds(svg);
+                if (svg.dataset.normalized) return;
+                const w = svgNum(svg.getAttribute('width'));
+                const h = svgNum(svg.getAttribute('height'));
+
+                if (!svg.hasAttribute('viewBox')) {
+                    if (w > 0 && h > 0) {
+                        svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+                    } else {
+                        try {   // đang bị ẩn thì getBBox lỗi -> sẽ thử lại khi phần chứa nó hiện ra
+                            const b = svg.getBBox();
+                            if (b.width && b.height)
+                                svg.setAttribute('viewBox', `${b.x - 2} ${b.y - 2} ${b.width + 4} ${b.height + 4}`);
+                        } catch (e) { return; }
+                    }
+                }
+                if (svg.hasAttribute('viewBox')) {
+                    if (w > 0) { svg.style.width = '100%'; svg.style.maxWidth = w + 'px'; }  // kích thước gốc làm trần
+                    svg.removeAttribute('height');
+                    svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+                    svg.dataset.normalized = '1';
+                }
+            });
+        }
+
+        // Zoom: phóng to bằng cách tăng chiều rộng thật, khung tự cao theo, cuộn bằng thanh cuộn gốc
+        const __zoomRefresh = new Set();
+        let __zoomResizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(__zoomResizeTimer);
+            __zoomResizeTimer = setTimeout(() => __zoomRefresh.forEach(fn => fn()), 150);
+        });
+
+        function setupImageZoom() {
+            document.querySelectorAll(MEDIA_ALL_SEL).forEach(el => {
+                if (el.closest('.zoom-container') || el.closest('mjx-container') || el.classList.contains('no-zoom')) return;
+
+                const wrapper = document.createElement('div');
+                wrapper.className = 'zoom-container';
+                const viewport = document.createElement('div');
+                viewport.className = 'zoom-viewport';
+                el.parentNode.insertBefore(wrapper, el);
+                viewport.appendChild(el);
+                wrapper.appendChild(viewport);
+                el.classList.add('zoom-media');
+
+                let scale = 1;
+                const STEP = 0.25, MIN = 1, MAX = 4;
+
+                const toolbar = document.createElement('div');
+                toolbar.className = 'zoom-toolbar';
+                const mk = (txt, title) => {
+                    const b = document.createElement('button');
+                    b.type = 'button'; b.className = 'zoom-btn'; b.innerHTML = txt; b.title = title;
+                    b.setAttribute('aria-label', title);
+                    return b;
+                };
+                const btnIn = mk('➕', 'Phóng to'), btnOut = mk('➖', 'Thu nhỏ'), btnReset = mk('↺', 'Mặc định');
+
+                function apply(newScale) {
+                    const cx = viewport.scrollWidth ? (viewport.scrollLeft + viewport.clientWidth / 2) / viewport.scrollWidth : 0.5;
+                    const cy = viewport.scrollHeight ? (viewport.scrollTop + viewport.clientHeight / 2) / viewport.scrollHeight : 0.5;
+
+                    scale = Math.min(MAX, Math.max(MIN, Math.round(newScale * 100) / 100));
+
+                    el.classList.remove('zoomed');
+                    el.style.removeProperty('--zw');
+                    const base = el.getBoundingClientRect().width;   // chiều rộng vừa khung hiện tại
+                    if (scale > 1 && base > 0) {
+                        el.style.setProperty('--zw', (base * scale) + 'px');
+                        el.classList.add('zoomed');
+                        viewport.scrollLeft = cx * viewport.scrollWidth - viewport.clientWidth / 2;
+                        viewport.scrollTop = cy * viewport.scrollHeight - viewport.clientHeight / 2;
+                    }
+                    viewport.classList.toggle('can-pan', el.classList.contains('zoomed'));
+                    btnIn.disabled = scale >= MAX;
+                    btnOut.disabled = scale <= MIN;
+                }
+
+                btnIn.onclick = () => apply(scale + STEP);
+                btnOut.onclick = () => apply(scale - STEP);
+                btnReset.onclick = () => apply(1);
+                __zoomRefresh.add(() => { if (scale > 1) apply(scale); });
+
+                // Ctrl + lăn chuột để zoom, nhấp đúp để phóng to/reset
+                viewport.addEventListener('wheel', e => {
+                    if (!e.ctrlKey) return;
+                    e.preventDefault();
+                    apply(scale + (e.deltaY < 0 ? STEP : -STEP));
+                }, { passive: false });
+                viewport.addEventListener('dblclick', () => apply(scale > 1 ? 1 : 2));
+
+                // Kéo thả bằng chuột (cảm ứng dùng cuộn gốc của trình duyệt)
+                let dragging = false, sx = 0, sy = 0, sl = 0, st = 0;
+                viewport.addEventListener('pointerdown', e => {
+                    if (e.pointerType !== 'mouse' || !el.classList.contains('zoomed')) return;
+                    dragging = true; sx = e.clientX; sy = e.clientY; sl = viewport.scrollLeft; st = viewport.scrollTop;
+                    viewport.setPointerCapture(e.pointerId);
+                    viewport.classList.add('dragging');
+                });
+                viewport.addEventListener('pointermove', e => {
+                    if (!dragging) return;
+                    viewport.scrollLeft = sl - (e.clientX - sx);
+                    viewport.scrollTop = st - (e.clientY - sy);
+                });
+                const stop = () => { dragging = false; viewport.classList.remove('dragging'); };
+                viewport.addEventListener('pointerup', stop);
+                viewport.addEventListener('pointercancel', stop);
+
+                toolbar.append(btnIn, btnOut, btnReset);
+                wrapper.appendChild(toolbar);
+                apply(1);
+            });
+        }
+
+        // Bọc từng <table> trong khung cuộn ngang (bỏ qua bảng của MathJax hoặc bảng đã được bọc)
+        const MEDIA_TABLE_SEL = MEDIA_SCOPE.split(',').map(s => s.trim() + ' table').join(', ');
+        function wrapTables() {
+            document.querySelectorAll(MEDIA_TABLE_SEL).forEach(t => {
+                if (t.closest('mjx-container, .table-scroll, .table-responsive, #tblOverlay')) return;
+                if (!t.parentNode) return;
+                const w = document.createElement('div');
+                w.className = 'table-scroll';
+                t.parentNode.insertBefore(w, t);
+                w.appendChild(t);
+            });
+        }
+
+        // ---- Bảng rộng: gợi ý vuốt ngang, cột đầu cố định, nút xem toàn màn hình ----
+        const __tblRefresh = [];
+        window.addEventListener('resize', () => __tblRefresh.forEach(fn => fn()));
+        function tblState(box, sc) {
+            const over = sc.scrollWidth > sc.clientWidth + 2;
+            box.classList.toggle('has-scroll', over);
+            box.classList.toggle('at-end', !over || sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 2);
+        }
+        function enhanceTables() {
+            document.querySelectorAll('.table-responsive, .table-scroll').forEach(sc => {
+                if (sc.dataset.tblDone || sc.closest('#tblOverlay')) return;
+                const table = sc.querySelector('table');
+                if (!table || !sc.parentNode) return;
+                sc.dataset.tblDone = '1';
+                const box = document.createElement('div'); box.className = 'tbl-box';
+                const hint = document.createElement('div'); hint.className = 'tbl-hint';
+                const msg = document.createElement('span'); msg.textContent = '\u2194 Vuốt ngang để xem thêm';
+                const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'tbl-open'; btn.textContent = '\u26F6 Xem toàn màn hình';
+                btn.addEventListener('click', e => { e.stopPropagation(); openTableOverlay(table); });
+                hint.append(msg, btn);
+                const wrap = document.createElement('div'); wrap.className = 'tbl-wrap';
+                const fade = document.createElement('div'); fade.className = 'tbl-fade';
+                sc.parentNode.insertBefore(box, sc);
+                box.append(hint, wrap);
+                wrap.append(sc, fade);
+                const first = table.rows[0];
+                if (first && first.cells.length >= 4 && first.cells[0].colSpan === 1 && first.cells[0].rowSpan === 1) table.classList.add('sticky-first');
+                const upd = () => tblState(box, sc);
+                sc.addEventListener('scroll', upd, { passive: true });
+                if (window.ResizeObserver) new ResizeObserver(upd).observe(table);
+                __tblRefresh.push(upd);
+                upd();
+            });
+        }
+        let tblOv = null, tblScale = 1;
+        function closeTableOverlay() {
+            if (!tblOv) return;
+            tblOv.classList.remove('open');
+            document.documentElement.style.overflow = '';
+        }
+        function openTableOverlay(table) {
+            if (!tblOv) {
+                tblOv = document.createElement('div'); tblOv.id = 'tblOverlay';
+                tblOv.innerHTML = '<div class="tbl-ov-bar"><span class="ttl">Kéo để xem; A+ / A\u2212 đổi cỡ chữ</span>'
+                    + '<button type="button" class="zoom-btn" data-a="-">A\u2212</button><button type="button" class="zoom-btn" data-a="+">A+</button>'
+                    + '<button type="button" class="zoom-btn" data-a="x">\u2715 Đóng</button></div><div class="tbl-ov-body"></div>';
+                document.body.appendChild(tblOv);
+                tblOv.addEventListener('click', e => {
+                    const b = e.target.closest('button[data-a]');
+                    if (!b) return;
+                    if (b.dataset.a === 'x') { closeTableOverlay(); return; }
+                    tblScale = Math.min(2.6, Math.max(0.6, tblScale + (b.dataset.a === '+' ? 0.2 : -0.2)));
+                    tblOv.style.setProperty('--tbl-s', tblScale);
+                });
+                window.addEventListener('keydown', e => {                 // đang xem bảng: không để phím chuyển câu / slide
+                    if (!tblOv.classList.contains('open')) return;
+                    e.stopImmediatePropagation();
+                    if (e.key === 'Escape') closeTableOverlay();
+                }, true);
+            }
+            const body = tblOv.querySelector('.tbl-ov-body');
+            body.innerHTML = '';
+            const c = table.cloneNode(true);
+            c.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+            c.classList.remove('sticky-first');
+            body.appendChild(c);
+            tblScale = 1;
+            tblOv.style.setProperty('--tbl-s', 1);
+            tblOv.classList.add('open');
+            document.documentElement.style.overflow = 'hidden';
+            body.scrollTo(0, 0);
+        }
+
+        function initMedia() { wrapTables(); enhanceTables(); normalizeSvgs(); setupImageZoom(); }
+
+        window.addEventListener('load', () => setTimeout(initMedia, 300));
+
+    </script>
+</body>
+</html>
